@@ -4,20 +4,20 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>The Cyber Safety Guide</title>
-  <meta name="description" content="15 high-impact personal cybersecurity actions, ordered from protecting your core outward to advanced security measures, with illustrated step-by-step walkthroughs.">
+  <meta name="description" content="15 practical steps to lock down your accounts, devices, and home network, with illustrated step-by-step walkthroughs.">
   <link rel="canonical" href="https://thecybersafetyguide.com/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="The Cyber Safety Guide">
   <meta property="og:title" content="The Cyber Safety Guide">
-  <meta property="og:description" content="15 high-impact personal cybersecurity actions with illustrated step-by-step walkthroughs.">
+  <meta property="og:description" content="15 practical steps to lock down your accounts, devices, and home network, with illustrated walkthroughs.">
   <meta property="og:url" content="https://thecybersafetyguide.com/">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="The Cyber Safety Guide">
-  <meta name="twitter:description" content="15 high-impact personal cybersecurity actions with illustrated step-by-step walkthroughs.">
+  <meta name="twitter:description" content="15 practical steps to lock down your accounts, devices, and home network, with illustrated walkthroughs.">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2316A34A' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z'/%3E%3Cpath d='M9 12l2 2 4-4'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/styles.css">
 </head>
 <body>
@@ -37,20 +37,20 @@
   </div>
 
   <div class="page-shell">
-    <div class="utility-bar" id="top-actions">
-      <span class="save-pill" id="save-pill" title="Your checkmarks are stored locally in this browser">
-        <span class="save-dot" id="save-dot"></span>
-        <span id="save-status-text">Auto-saved</span>
-      </span>
-      <button type="button" class="btn btn-icon" id="btn-theme" aria-label="Toggle light or dark theme" title="Toggle theme">
-        <span id="theme-icon" aria-hidden="true"></span>
-      </button>
-    </div>
-
     <header class="editorial-header">
-      <span class="kicker">Personal Security Playbook</span>
-      <h1 id="site-title">The Cyber Safety Guide</h1>
-      <p class="editorial-sub">15 high-impact actions, ordered from protecting your core outward to advanced security measures.</p>
+      <div class="header-main">
+        <h1 id="site-title">The Cyber Safety Guide</h1>
+        <p class="editorial-sub">15 practical steps to lock down your accounts, devices, and home network -- start at the top.</p>
+      </div>
+      <div class="utility-bar" id="top-actions">
+        <span class="save-pill" id="save-pill" title="Your checkmarks are stored locally in this browser">
+          <span class="save-dot" id="save-dot"></span>
+          <span id="save-status-text">Auto-saved</span>
+        </span>
+        <button type="button" class="btn btn-icon" id="btn-theme" aria-label="Toggle light or dark theme" title="Toggle theme">
+          <span id="theme-icon" aria-hidden="true"></span>
+        </button>
+      </div>
     </header>
 
     <main>
@@ -77,10 +77,10 @@
                 <h2 class="hero-heading">Close Your Security Rings</h2>
                 <span class="posture-pill" id="posture-pill">Not Started</span>
               </div>
-              <span class="completed-summary" id="completed-summary">0 of 15 done · 0/48 pts</span>
+              <span class="completed-summary" id="completed-summary">0 of 15 done · 0/52 pts</span>
             </div>
 
-            <p class="posture-copy" id="posture-copy">Lock down your inner Critical ring first—those 5 steps block the vast majority of real-world attacks.</p>
+            <p class="posture-copy" id="posture-copy">Start with the 5 Critical steps. They block most real-world account takeovers.</p>
 
             <div class="progress-track" id="overall-progressbar" role="progressbar" aria-label="Security impact progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
               <div class="progress-segment" id="seg-p1"><div class="progress-fill fill-p1" id="bar-p1"></div></div>
@@ -104,28 +104,28 @@
       <section class="milestones" aria-label="Filter checklist by priority">
         <button type="button" class="milestone-card" id="chip-p1" data-priority="1" aria-pressed="false">
           <div class="milestone-top">
-            <span class="milestone-step" id="step-p1">Inner Ring · 48% of score</span>
+            <div class="milestone-name"><span class="priority-dot dot-p1"></span><span>Critical</span></div>
             <span class="milestone-count" id="chip-count-p1">0/5</span>
           </div>
-          <div class="milestone-name"><span class="priority-dot dot-p1"></span><span>Critical</span></div>
+          <span class="milestone-step" id="step-p1">Inner Ring · 48% of score</span>
           <div class="milestone-bar"><div class="milestone-fill fill-p1" id="mfill-p1"></div></div>
         </button>
 
         <button type="button" class="milestone-card" id="chip-p2" data-priority="2" aria-pressed="false">
           <div class="milestone-top">
-            <span class="milestone-step" id="step-p2">Middle Ring · 31% of score</span>
-            <span class="milestone-count" id="chip-count-p2">0/5</span>
+            <div class="milestone-name"><span class="priority-dot dot-p2"></span><span>High</span></div>
+            <span class="milestone-count" id="chip-count-p2">0/4</span>
           </div>
-          <div class="milestone-name"><span class="priority-dot dot-p2"></span><span>High</span></div>
+          <span class="milestone-step" id="step-p2">Middle Ring · 29% of score</span>
           <div class="milestone-bar"><div class="milestone-fill fill-p2" id="mfill-p2"></div></div>
         </button>
 
         <button type="button" class="milestone-card" id="chip-p3" data-priority="3" aria-pressed="false">
           <div class="milestone-top">
-            <span class="milestone-step" id="step-p3">Outer Ring · 21% of score</span>
-            <span class="milestone-count" id="chip-count-p3">0/5</span>
+            <div class="milestone-name"><span class="priority-dot dot-p3"></span><span>Advanced Security Measures</span></div>
+            <span class="milestone-count" id="chip-count-p3">0/6</span>
           </div>
-          <div class="milestone-name"><span class="priority-dot dot-p3"></span><span>Advanced Security Measures</span></div>
+          <span class="milestone-step" id="step-p3">Outer Ring · 23% of score</span>
           <div class="milestone-bar"><div class="milestone-fill fill-p3" id="mfill-p3"></div></div>
         </button>
       </section>
@@ -236,7 +236,7 @@
           "points": 5,
           "time": "10 min",
           "title": "Secure your mobile phone number",
-          "summary": "Set a carrier account PIN and Number Lock so attackers can’t hijack your number.",
+          "summary": "Set a carrier account PIN and Number Lock to block SIM swaps.",
           "links": [
             {
               "label": "Verizon Number Lock",
@@ -287,6 +287,14 @@
           "summary": "Add a second factor on bank accounts, credit card accounts and mileage accounts using passkeys, hardware keys, or an authenticator app.",
           "links": [
             {
+              "label": "2FA Directory (US)",
+              "url": "https://2fa.directory/us/"
+            },
+            {
+              "label": "Passkey Directory",
+              "url": "https://passkeys.2fa.directory/"
+            },
+            {
               "label": "Google 2-Step Verification",
               "url": "https://myaccount.google.com/signinoptions/twosv"
             },
@@ -309,17 +317,9 @@
             {
               "label": "Microsoft Advanced Security",
               "url": "https://account.live.com/proofs/manage/additional"
-            },
-            {
-              "label": "2FA Directory (US)",
-              "url": "https://2fa.directory/us/"
-            },
-            {
-              "label": "Passkey Directory",
-              "url": "https://passkeys.2fa.directory/"
             }
           ],
-          "steps": "Start with email, banking, cloud storage, and social media. Save one-time backup recovery codes in your password manager or a locked safe so losing your phone won’t lock you out."
+          "steps": "Start with banking, credit cards, cloud storage, brokerage, and mileage accounts (after locking down your primary email in #1). Save one-time backup recovery codes in your password manager or a locked safe so losing your phone won’t lock you out."
         },
         {
           "id": "credit-freeze",
@@ -328,7 +328,7 @@
           "points": 5,
           "time": "15 min",
           "title": "Freeze your credit & check your free reports",
-          "summary": "Place free freezes at all three bureaus to block new loans, and review baseline reports.",
+          "summary": "Place free US credit freezes at all three bureaus to block new loans, and review baseline reports.",
           "links": [
             {
               "label": "myEquifax Freeze",
@@ -371,13 +371,13 @@
               "url": "https://www.equifax.ca/personal/"
             }
           ],
-          "steps": "Freezes are free, don’t affect your credit score, and thaw online in minutes when applying for credit. Pull a baseline report to spot unfamiliar accounts—parents should check and freeze minor children’s files too."
+          "steps": "US freezes are free, don’t affect your credit score, and thaw online in minutes when applying for credit. Pull a baseline report to spot unfamiliar accounts (parents should check and freeze minor children’s files too). Outside the US: UK CIFAS Protective Registration is a paid fraud-check flag (£30 for 2 years); Canada offers free freezes in Quebec and fraud alerts elsewhere."
         },
         {
           "id": "password-manager",
           "rank": 5,
           "priority": 1,
-          "points": 37,
+          "points": 5,
           "time": "15 min",
           "title": "Use a password manager with unique passwords",
           "summary": "Generate unique 16+ character logins and store random security-question answers in your vault.",
@@ -427,7 +427,7 @@
               "url": "https://global.americanexpress.com/account-management/alerts"
             }
           ],
-          "steps": "In each bank/card app, enable push/SMS alerts for charges, transfers, and new logins—investigate even $1 test charges immediately. Save direct bookmarks for banks instead of clicking search ads, and skip saving raw card numbers on retail sites."
+          "steps": "In each bank/card app, enable push/SMS alerts for charges, transfers, and new logins -- investigate even $1 test charges immediately. Save direct bookmarks for banks instead of clicking search ads, and skip saving raw card numbers on retail sites."
         },
         {
           "id": "phishing-deepfake-defense",
@@ -512,7 +512,7 @@
             },
             {
               "label": "Windows Update Guide",
-              "url": "https://support.microsoft.com/en-us/windows/deployment/updates-lifecycle/install-windows-update"
+              "url": "https://support.microsoft.com/en-us/windows/deployment/updates-lifecycle/install-windows-updates"
             },
             {
               "label": "Update Android Guide",
@@ -584,7 +584,7 @@
           "points": 2,
           "time": "15 min",
           "title": "Set up automated encrypted backups",
-          "summary": "Back up key files automatically to encrypted cloud storage and an offline drive.",
+          "summary": "Back up key files automatically to cloud storage (with end-to-end encryption enabled where available) and an offline drive.",
           "links": [
             {
               "label": "iCloud Backup Guide",
@@ -711,7 +711,7 @@
               "url": "https://support.apple.com/guide/iphone/automatically-fill-in-strong-passwords-iphf9219d8c9/ios"
             }
           ],
-          "steps": "Credential-stuffing bots automatically test leaked email/password pairs across banking and shopping sites. Change any compromised password—and anywhere else you ever reused it."
+          "steps": "Credential-stuffing bots automatically test leaked email/password pairs across banking and shopping sites. Change any compromised password -- and anywhere else you ever reused it."
         },
         {
           "id": "harden-home-wifi",

@@ -20,20 +20,20 @@
     {
       id: 1, name: 'Critical', ringLabel: 'Inner Ring', ringRadius: 54,
       defaultPoints: 4, dotClass: 'dot-p1',
-      desc: 'Inner core ring — stops most account takeovers, SIM swaps, and identity theft.',
-      clearedMsg: 'Inner Critical ring closed — your core accounts and identity are locked down.'
+      desc: 'Inner core ring -- stops most account takeovers, SIM swaps, and identity theft.',
+      clearedMsg: 'Inner Critical ring closed -- your core accounts and identity are locked down.'
     },
     {
       id: 2, name: 'High', ringLabel: 'Middle Ring', ringRadius: 67,
       defaultPoints: 3, dotClass: 'dot-p2',
-      desc: 'Middle ring — keeps devices patched, backed up, and scam-resistant.',
-      clearedMsg: 'Middle High ring closed — devices, backups, and alerts are all in place.'
+      desc: 'Middle ring -- bank alerts, scam verification, browser defense, and automatic updates.',
+      clearedMsg: 'Middle High ring closed -- alerts, scam defenses, browser protection, and updates are all set.'
     },
     {
       id: 3, name: 'Advanced Security Measures', ringLabel: 'Outer Ring', ringRadius: 80,
       defaultPoints: 2, dotClass: 'dot-p3',
-      desc: 'Outer ring — hardens your browser, home Wi-Fi, app access, and public footprint.',
-      clearedMsg: 'Outer Advanced Security Measures ring closed — defense-in-depth complete.'
+      desc: 'Outer ring -- device encryption, offline backups, app permissions, privacy, breach checks, and home Wi-Fi.',
+      clearedMsg: 'Outer Advanced Security Measures ring closed -- all steps complete.'
     }
   ];
 
@@ -42,8 +42,8 @@
     { key: 'sim-swap', title: 'SIM Swap', re: /\bSIM[- ]swap(?:ping|s)?\b/i, body: 'A scam where an attacker tricks your phone carrier into moving your phone number onto their SIM card. Once they have your number, they receive your text-message login and bank reset codes instead of you.' },
     { key: 'number-lock', title: 'Number Lock / Port-Out Lock', re: /\b(?:Number Lock|Port[- ]Out(?: Protection| PIN)?|PAC lock)\b/i, body: 'A free carrier safety switch that blocks anyone from transferring your phone number to another carrier or SIM without you first unlocking it and verifying your identity.' },
     { key: 'carrier-pin', title: 'Carrier Account PIN', re: /\bcarrier account PIN\b/i, body: 'A secret passcode you set with your mobile provider. Support reps must ask for it before making account changes, stopping impostors from hijacking your line over the phone.' },
-    { key: 'mfa', title: 'MFA (Multi-Factor Authentication)', re: /\b(?:MFA|2FA|two-factor authentication|two-step verification)\b/i, body: 'A second lock beyond your password—like an app code, Face ID, or a security key. Even if a thief steals your password in a leak, they still cannot log in without that second check.' },
-    { key: 'second-factor', title: 'Second Factor', re: /\bsecond factor\b/i, body: 'An extra proof of identity besides your password—usually something you have (your phone or a security key) or something you are (your fingerprint or face).' },
+    { key: 'mfa', title: 'MFA (Multi-Factor Authentication)', re: /\b(?:MFA|2FA|two-factor authentication|two-step verification)\b/i, body: 'A second lock beyond your password -- like an app code, Face ID, or a security key. Even if a thief steals your password in a leak, they still cannot log in without that second check.' },
+    { key: 'second-factor', title: 'Second Factor', re: /\bsecond factor\b/i, body: 'An extra proof of identity besides your password -- usually something you have (your phone or a security key) or something you are (your fingerprint or face).' },
     { key: 'passkey', title: 'Passkey', re: /\bpasskeys?\b/i, body: 'A modern replacement for passwords stored safely on your device and unlocked with Face ID, Touch ID, or your PIN. Because it only works on the real website, fake phishing sites cannot steal it.' },
     { key: 'hardware-key', title: 'Hardware Security Key', re: /\b(?:hardware (?:security )?keys?|FIDO2)\b/i, body: 'A tiny physical USB/NFC key (like a YubiKey) you tap to sign in. It is the gold standard for account protection because a hacker across the world cannot tap your physical key.' },
     { key: 'auth-app', title: 'Authenticator App', re: /\b(?:authenticator apps?|TOTP)\b/i, body: 'A phone app (like Google Authenticator) that generates a fresh 6-digit login code every 30 seconds offline. Unlike text messages, attackers cannot intercept these codes with a SIM swap.' },
@@ -51,20 +51,20 @@
     { key: 'forwarding', title: 'Forwarding Rules', re: /\b(?:auto-)?forwarding rules?\b/i, body: 'Email filters that silently copy incoming mail to another address. After breaking into an inbox, hackers often add a hidden forwarding rule so they can keep reading your password-reset emails even after you change your password.' },
     { key: 'credit-freeze', title: 'Credit Freeze', re: /\b(?:credit|security) freezes?\b|\bfree freezes?\b/i, body: 'A free lock on your credit file that stops banks and lenders from checking your credit to open new loans or credit cards in your name. It does not hurt your credit score or affect existing cards.' },
     { key: 'credit-bureau', title: 'Credit Bureaus', re: /\b(?:three |credit )bureaus?\b/i, body: 'The three major US agencies (Equifax, Experian, and TransUnion) that track your credit history. Because different lenders check different agencies, you need to freeze all three.' },
-    { key: 'thaw', title: 'Temporary Thaw', re: /\bthaw\b/i, body: 'Briefly lifting your credit freeze (for example, 1–3 days) when you are actually applying for a mortgage, car loan, or credit card. It automatically locks back up afterward.' },
+    { key: 'thaw', title: 'Temporary Thaw', re: /\bthaw\b/i, body: 'Briefly lifting your credit freeze (for example, 1-3 days) when you are actually applying for a mortgage, car loan, or credit card. It automatically locks back up afterward.' },
     { key: 'synthetic-id', title: 'Synthetic Identity Fraud', re: /\bsynthetic identity fraud\b/i, body: 'When criminals combine a real person’s Social Security number (often a child’s unused one) with a fake name and birthdate to build a brand-new credit profile and take out loans.' },
     { key: 'pw-manager', title: 'Password Manager', re: /\bpassword manager\b/i, body: 'An encrypted digital safe (like Bitwarden or 1Password) that creates and remembers a unique, random password for every website. It also refuses to auto-fill on lookalike scam sites.' },
-    { key: 'vault', title: 'Password Vault', re: /\bvault\b/i, body: 'Your locked, encrypted collection of saved logins, recovery codes, and notes inside a password manager—opened with a single strong master passphrase only you know.' },
-    { key: 'passphrase', title: 'Master Passphrase', re: /\bpassphrase\b/i, body: 'A long password made of 4–5 unrelated random words (like copper-lantern-fjord-velvet). Much easier for humans to remember than garbled symbols, yet far harder for computers to guess.' },
-    { key: 'os', title: 'OS (Operating System)', re: /\bOS\b/, body: 'The core software that runs your device—iOS on iPhone, macOS on Mac, Windows on PC, or Android on Android phones. Keeping it updated closes flaws that attackers use to take over devices.' },
+    { key: 'vault', title: 'Password Vault', re: /\bvault\b/i, body: 'Your locked, encrypted collection of saved logins, recovery codes, and notes inside a password manager -- opened with a single strong master passphrase only you know.' },
+    { key: 'passphrase', title: 'Master Passphrase', re: /\bpassphrase\b/i, body: 'A long password made of 4-5 unrelated random words (like copper-lantern-fjord-velvet). Much easier for humans to remember than garbled symbols, yet far harder for computers to guess.' },
+    { key: 'os', title: 'OS (Operating System)', re: /\bOS\b/, body: 'The core software that runs your device -- iOS on iPhone, macOS on Mac, Windows on PC, or Android on Android phones. Keeping it updated closes flaws that attackers use to take over devices.' },
     { key: 'patches', title: 'Security Patches', re: /\bsecurity patches?\b/i, body: 'Software fixes that plug newly discovered security holes. Once a company releases a patch, hackers study it within hours to attack anyone who has not updated yet.' },
     { key: 'zero-day', title: 'Zero-Day Flaw', re: /\bzero-day\b/i, body: 'A newly discovered software bug that attackers find and exploit before the maker has had time to build and ship a fix.' },
     { key: 'disk-encryption', title: 'Disk Encryption', re: /\b(?:full-)?disk encryption\b/i, body: 'Scrambles every file on your laptop or phone so it is unreadable gibberish without your password or passcode. If your device is stolen, thieves cannot pull your drive out and read your photos or taxes.' },
-    { key: 'e2ee', title: 'End-to-End Encryption', re: /\bend-to-end encryption\b/i, body: 'Data is scrambled on your device before it leaves and can only be unlocked with keys you control—not even the cloud provider can read your files.' },
-    { key: 'encrypted', title: 'Encrypted', re: /\bencrypt(?:ed|ing|ion)?\b/i, body: 'Scrambled into unreadable code so only someone with the right password or key can view it. Protects your files if a drive is stolen or a cloud server is breached.' },
+    { key: 'e2ee', title: 'End-to-End Encryption', re: /\bend-to-end encryption\b/i, body: 'Data is scrambled on your device before it leaves and can only be unlocked with keys you control -- not even the cloud provider can read your files.' },
+    { key: 'encrypted', title: 'Encrypted', re: /\bencrypt(?:ed|ion)\b/i, body: 'Scrambled into unreadable code so only someone with the right password or key can view it. Protects your files if a drive is stolen or a cloud server is breached.' },
     { key: 'offline-drive', title: 'Offline Drive', re: /\boffline drive\b/i, body: 'An external hard drive or SSD that you unplug when not actively backing up. Because it is not connected, ransomware on your computer cannot reach or wipe it.' },
     { key: 'ransomware', title: 'Ransomware', re: /\bransomware\b/i, body: 'Malicious software that locks all your files and demands money to unlock them. Automated, disconnected backups let you wipe your device and restore everything without paying.' },
-    { key: 'mobile-wallet', title: 'Mobile Wallet', re: /\bmobile wallets?\b/i, body: 'Apps like Apple Pay and Google Pay. When you tap to pay, they send a one-time disposable code instead of your real card number—so if a store is hacked, your card stays safe.' },
+    { key: 'mobile-wallet', title: 'Mobile Wallet', re: /\bmobile wallets?\b/i, body: 'Apps like Apple Pay and Google Pay. When you tap to pay, they send a one-time disposable code instead of your real card number -- so if a store is hacked, your card stays safe.' },
     { key: 'tokenized', title: 'Tokenized Payments', re: /\btokenized\b/i, body: 'Replaces your actual 16-digit card number with a temporary stand-in code (token) that is useless if stolen from a merchant’s system.' },
     { key: 'urls', title: 'URL (Web Address)', re: /\bURLs?\b/, body: 'The exact website address in your browser’s top bar (like chase.com). Bookmarking your real bank URL stops you from accidentally clicking fake lookalike links in search ads or emails.' },
     { key: 'ach', title: 'ACH Transfer', re: /\bACH\b/, body: 'An electronic bank-to-bank transfer (used for direct deposits and bill pay). Unlike credit card fraud, stolen ACH transfers pull cash straight from your checking account.' },
@@ -77,17 +77,16 @@
     { key: 'phishing', title: 'Phishing', re: /\bphishing\b/i, body: 'Fake emails, texts, or websites disguised as your bank, delivery company, or employer to trick you into typing your password, clicking a bad link, or sending money.' },
     { key: 'safe-browsing', title: 'Safe Browsing', re: /\bSafe Browsing\b/i, body: 'A built-in browser shield that checks websites and downloads in real time and flashes a bright warning before you land on a known phishing or malware site.' },
     { key: 'malicious-ads', title: 'Malicious Ads (Malvertising)', re: /\b(?:malicious ads?|malvertising)\b/i, body: 'Scammers buy real ads at the top of search results (like a fake “Chase login” or “PDF reader” download). A trusted ad blocker strips these out before you can click them.' },
-    { key: 'content-blocker', title: 'Content / Ad Blocker', re: /\b(?:content blocker|ad blocker)\b/i, body: 'A lightweight browser add-on (like uBlock Origin) that blocks ads, trackers, and fake popup scams—removing one of the most common ways malware sneaks onto computers.' },
-    { key: 'https', title: 'HTTPS & Certificates', re: /\b(?:HTTPS|certificate warnings?)\b/i, body: 'HTTPS encrypts the connection between your browser and a website. A certificate warning means the site’s identity cannot be verified—never click past it on public Wi-Fi or banking sites.' },
-    { key: 'oauth', title: 'OAuth (“Sign in with…”)', re: /\bOAuth\b/, body: 'The technology behind “Sign in with Google/Microsoft” buttons. It hands third-party apps a digital pass to access your profile, email, or files—and old apps keep that pass until you revoke it.' },
+    { key: 'content-blocker', title: 'Content / Ad Blocker', re: /\b(?:content blocker|ad blocker)\b/i, body: 'A lightweight browser add-on (like uBlock Origin) that blocks ads, trackers, and fake popup scams -- removing one of the most common ways malware sneaks onto computers.' },
+    { key: 'https', title: 'HTTPS & Certificates', re: /\b(?:HTTPS|certificate warnings?)\b/i, body: 'HTTPS encrypts the connection between your browser and a website. A certificate warning means the site’s identity cannot be verified -- never click past it on public Wi-Fi or banking sites.' },
+    { key: 'oauth', title: 'OAuth (“Sign in with…”)', re: /\bOAuth\b/, body: 'The technology behind “Sign in with Google/Microsoft” buttons. It hands third-party apps a digital pass to access your profile, email, or files -- and old apps keep that pass until you revoke it.' },
     { key: 'airdrop', title: 'AirDrop', re: /\bAirDrop\b/, body: 'Apple’s quick wireless file-sharing feature. Setting it to “Contacts Only” or Off stops strangers on trains, flights, or cafes from sending unsolicited files to your screen.' },
-    { key: 'pii', title: 'PII (Personally Identifiable Information)', re: /\bPII\b/, body: 'Details that identify you—like your full birthdate, phone number, home address, or mother’s maiden name. Scammers scrape these from public profiles to impersonate you or pass bank security checks.' },
+    { key: 'pii', title: 'PII (Personally Identifiable Information)', re: /\bPII\b/, body: 'Details that identify you -- like your full birthdate, phone number, home address, or mother’s maiden name. Scammers scrape these from public profiles to impersonate you or pass bank security checks.' },
     { key: 'credential-stuffing', title: 'Credential Stuffing', re: /\bcredential-stuffing\b/i, body: 'Automated bots that take leaked email-and-password pairs from one hacked site (like a retail shop) and rapidly try them on thousands of banks, airlines, and email providers.' },
-    { key: 'data-breach', title: 'Data Breach', re: /\b(?:data breach(?:es)?|breached)\b/i, body: 'When hackers break into a company’s servers and copy customer records—often including email addresses, passwords, or phone numbers—which then get sold or traded online.' },
-    { key: 'harden', title: 'Harden', re: /\bHarden\b/, body: 'Locking down a device or network by turning off risky default settings, updating software, and replacing factory passwords so it is much harder for attackers to break in.' },
+    { key: 'data-breach', title: 'Data Breach', re: /\b(?:data breach(?:es)?|breached)\b/i, body: 'When hackers break into a company’s servers and copy customer records -- often including email addresses, passwords, or phone numbers -- which then get sold or traded online.' },
     { key: 'wpa3', title: 'WPA3', re: /\bWPA3(?:-Personal)?\b/i, body: 'The newest, strongest Wi-Fi encryption standard. It scrambles your home Wi-Fi traffic and makes it far harder for nearby attackers to guess your Wi-Fi password.' },
-    { key: 'iot', title: 'IoT (Smart-Home Devices)', re: /\bIoT\b/, body: '“Internet of Things”—smart TVs, doorbells, cameras, plugs, and thermostats. Many rarely get security updates, so putting them on a separate Guest Wi-Fi keeps your laptops safe if one is hacked.' },
-    { key: 'dns', title: 'DNS (Domain Name System)', re: /\b(?:(?:malware-blocking|protective) )?DNS\b/i, body: 'The internet’s phonebook—it translates website names (like chase.com) into server addresses. A protective DNS (like Quad9) automatically refuses to connect any device on your Wi-Fi to known scam or malware sites.' },
+    { key: 'iot', title: 'IoT (Smart-Home Devices)', re: /\bIoT\b/, body: '“Internet of Things” -- smart TVs, doorbells, cameras, plugs, and thermostats. Many rarely get security updates, so putting them on a separate Guest Wi-Fi keeps your laptops safe if one is hacked.' },
+    { key: 'dns', title: 'DNS (Domain Name System)', re: /\b(?:(?:malware-blocking|protective) )?DNS\b/i, body: 'The internet’s phonebook -- it translates website names (like chase.com) into server addresses. A protective DNS (like Quad9) automatically refuses to connect any device on your Wi-Fi to known scam or malware sites.' },
     { key: 'firmware', title: 'Firmware', re: /\bfirmware\b/i, body: 'The built-in software inside your router or smart-home gadget. Turning on automatic firmware updates patches security holes without you having to remember.' },
     { key: 'wps-upnp', title: 'WPS / UPnP', re: /\b(?:WPS|UPnP)\b/i, body: 'Older router convenience features (push-button Wi-Fi pairing and automatic port opening) that have a long history of security flaws. Turning them off keeps your home network tightly sealed.' },
     { key: 'doh-dot', title: 'DoH / DoT (Encrypted DNS)', re: /\bDoH\/DoT\b/, body: 'DNS-over-HTTPS / DNS-over-TLS. Encrypts the list of websites your device looks up so coffee-shop Wi-Fi or your internet provider cannot eavesdrop on or tamper with it.' },
@@ -588,6 +587,7 @@
     input.type = 'checkbox';
     input.className = 'check-input';
     input.id = 'chk-' + item.id;
+    input.setAttribute('aria-label', item.title);
     input.checked = Boolean(state.checked[item.id]);
 
     var box = document.createElement('span');
@@ -617,11 +617,14 @@
     var rank = document.createElement('span');
     rank.className = 'item-rank';
     rank.textContent = '#' + item.rank;
-    var titleLabel = document.createElement('label');
+    var titleLabel = document.createElement('span');
     titleLabel.className = 'item-title';
-    titleLabel.setAttribute('for', 'chk-' + item.id);
     var cardSeen = {};
     appendAnnotatedText(titleLabel, item.title, cardSeen);
+    titleLabel.addEventListener('click', function (ev) {
+      if (ev.target && ev.target.closest && ev.target.closest('.glossary-term')) return;
+      input.click();
+    });
     titleRow.appendChild(rank);
     titleRow.appendChild(titleLabel);
 
@@ -854,24 +857,25 @@
     pctEl.classList.toggle('complete', pct === 100);
 
     var stageLabel = 'Not Started', stageTone = 'tone-none';
-    var stageCopy = 'Lock down your inner Critical ring first—those 5 steps block the vast majority of real-world attacks.';
+    var critCount = groupTotals[1] || 0;
+    var stageCopy = 'Start with the ' + critCount + ' Critical steps. They block most real-world account takeovers.';
     if (pct === 100) {
-      stageLabel = 'All Rings Closed'; stageTone = 'tone-high';
-      stageCopy = 'Every security ring is closed. Revisit periodically as your accounts or devices change.';
+      stageLabel = 'Complete'; stageTone = 'tone-high';
+      stageCopy = 'All ' + ITEMS.length + ' steps done. Revisit once or twice a year as your accounts or devices change.';
     } else if (pct >= 75) {
-      stageLabel = 'Hardened'; stageTone = 'tone-high';
-      stageCopy = 'Strong defense-in-depth from core to perimeter—just a few outer-ring items left.';
+      stageLabel = 'Nearly Done'; stageTone = 'tone-high';
+      stageCopy = 'Core and high-priority defenses are in place. Just a few outer-ring items left.';
     } else if (pct >= 45) {
-      stageLabel = 'Strong Posture'; stageTone = 'tone-mid';
-      stageCopy = 'Solid protection against common takeovers. Close out your remaining High and outer-ring actions.';
+      stageLabel = 'Solid Base'; stageTone = 'tone-mid';
+      stageCopy = 'Key protections are live. Work through the remaining High and Advanced steps.';
     } else if (pct >= 15) {
-      stageLabel = 'Building Defense'; stageTone = 'tone-mid';
+      stageLabel = 'In Progress'; stageTone = 'tone-mid';
       stageCopy = (groupTotals[1] > 0 && groupDone[1] >= groupTotals[1])
-        ? 'Your inner Critical ring is closed—move outward to the middle High ring next.'
-        : 'Good momentum—each Critical item you check off closes a major attack path.';
+        ? 'All Critical steps are done. Move on to the High ring next.'
+        : 'Good progress. Finish the remaining Critical items first.';
     } else if (pct > 0) {
-      stageLabel = 'Getting Started'; stageTone = 'tone-start';
-      stageCopy = 'You’re underway—finish the inner Critical ring first for the largest drop in risk.';
+      stageLabel = 'Started'; stageTone = 'tone-start';
+      stageCopy = 'Good start. Finish the Critical ring first for the biggest drop in risk.';
     }
 
     var pillEl = document.getElementById('posture-pill');
@@ -900,13 +904,15 @@
     var hintLift = document.getElementById('next-step-lift');
     if (nextItem) {
       hintRow.classList.remove('all-done');
+      hintRow.classList.toggle('is-zero', totalDone === 0);
       replaceIcon(hintIcon, 'bolt');
       hintText.textContent = 'Next up: #' + nextItem.rank + ' ' + nextItem.title;
       hintLift.textContent = '(+' + (totalPoints > 0 ? ((getItemPoints(nextItem) / totalPoints) * 100).toFixed(1) : '0.0') + '%)';
     } else {
+      hintRow.classList.remove('is-zero');
       hintRow.classList.add('all-done');
       replaceIcon(hintIcon, 'verified_user');
-      hintText.textContent = 'Every security ring closed—great work!';
+      hintText.textContent = 'All ' + ITEMS.length + ' steps complete.';
       hintLift.textContent = '';
     }
 

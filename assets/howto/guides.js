@@ -687,7 +687,7 @@ window.__PCC_GUIDES__ = Object.assign(window.__PCC_GUIDES__ || {}, {
                 "badge": "1",
                 "tone": "blue",
                 "lead": "United Kingdom (CIFAS):",
-                "text": "Consider CIFAS Protective Registration, which flags participating UK banks and lenders to run extra identity verification before approving credit."
+                "text": "Consider CIFAS Protective Registration (£30 for 2 years), which flags participating UK banks and lenders to run extra identity verification before approving credit."
               },
               {
                 "badge": "2",
@@ -852,7 +852,7 @@ window.__PCC_GUIDES__ = Object.assign(window.__PCC_GUIDES__ || {}, {
             "title": "Turn On Windows Update & Verify Microsoft Defender",
             "subtitle": "Install monthly security fixes and keep built-in antivirus active.",
             "linkLabel": "Windows Update Guide",
-            "url": "https://support.microsoft.com/en-us/windows/deployment/updates-lifecycle/install-windows-update",
+            "url": "https://support.microsoft.com/en-us/windows/deployment/updates-lifecycle/install-windows-updates",
             "screenshot": "assets/howto/upd-windows.webp",
             "screenshotAlt": "Annotated Windows Update settings highlighting Check for updates, Get latest updates toggle ON, and Microsoft Defender Active",
             "caption": "Windows Settings → Windows Update.",
