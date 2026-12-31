@@ -151,6 +151,15 @@ body {
   flex-shrink: 0; margin: 2px 0 0;
 }
 
+.github-corner { position: absolute; top: 0; right: 0; z-index: 10; line-height: 0; }
+.github-corner svg { width: 72px; height: 72px; fill: var(--ink-inverse-bg); }
+.github-corner .octo-arm, .github-corner .octo-body { fill: var(--bg-canvas); }
+.github-corner .octo-arm { transform-origin: 130px 106px; }
+.github-corner:hover .octo-arm, .github-corner:focus-visible .octo-arm { animation: octoWave 560ms ease-in-out; }
+@keyframes octoWave { 0%, 100% { transform: rotate(0); } 20%, 60% { transform: rotate(-25deg); } 40%, 80% { transform: rotate(10deg); } }
+/* Keep the header note clear of the corner until the page margins are wide enough. */
+@media (max-width: 1040px) { .utility-bar { margin-right: 56px; } }
+
 .save-pill {
   display: inline-flex; align-items: center; gap: 6px;
   font-family: var(--font-ui); font-size: 11.5px; font-weight: 500;
@@ -569,7 +578,9 @@ body {
   .header-main { flex: 1 1 240px; }
   .editorial-header h1 { font-size: 22px; }
   .editorial-sub { font-size: 13px; margin-top: 4px; }
-  .utility-bar { margin-top: 0; }
+  .utility-bar { margin: 0; }
+  .github-corner svg { width: 52px; height: 52px; }
+  .header-main { padding-right: 32px; }
   .save-pill { display: none; }
 
   /* Centered large rings on mobile */
