@@ -319,8 +319,6 @@
     check_circle: ['M22 11.08V12a10 10 0 1 1-5.93-9.14', 'M22 4L12 14.01l-3-3'],
     chevron_right: ['M9 18l6-6-6-6'],
     close: ['M18 6L6 18', 'M6 6l12 12'],
-    dark_mode: ['M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z'],
-    light_mode: ['M12 17a5 5 0 1 0 0-10 5 5 0 0 0 0 10z', 'M12 1v2', 'M12 21v2', 'M4.22 4.22l1.42 1.42', 'M18.36 18.36l1.42 1.42', 'M1 12h2', 'M21 12h2', 'M4.22 19.78l1.42-1.42', 'M18.36 5.64l1.42-1.42'],
     open_in_new: ['M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6', 'M15 3h6v6', 'M10 14L21 3'],
     shield: ['M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z'],
     tips_and_updates: ['M9 18h6', 'M10 22h4', 'M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z'],
@@ -349,7 +347,7 @@
 
   // Live items seeded from index.html
   var ITEMS = Array.isArray(window.__PCC_ITEMS__) ? window.__PCC_ITEMS__ : [];
-  var state = { checked: {}, theme: 'light' };
+  var state = { checked: {} };
   var storageMode = 'memory';
   var activePriority = 'all';
   var adminMode = false;
@@ -457,7 +455,6 @@
         var parsed = JSON.parse(raw);
         if (parsed && typeof parsed === 'object') {
           state.checked = parsed.checked && typeof parsed.checked === 'object' ? parsed.checked : {};
-          if (parsed.theme === 'dark' || parsed.theme === 'light') state.theme = parsed.theme;
           loaded = true;
         }
       }
@@ -466,9 +463,8 @@
     if (!loaded) {
       var cookieVal = readCookie(COOKIE_NAME);
       if (cookieVal) {
-        var parts = cookieVal.split('|');
-        state.checked = decodeCheckedIds(parts[0]);
-        if (parts[1] === 'dark' || parts[1] === 'light') state.theme = parts[1];
+        // Older cookies end in "|light" or "|dark".
+        state.checked = decodeCheckedIds(cookieVal.split('|')[0]);
         if (storageMode !== 'localStorage') storageMode = 'cookie';
       } else if (storageMode === 'memory' && writeCookie('__pcc_ctest__', '1')) {
         storageMode = 'cookie';
@@ -480,7 +476,7 @@
 
   function persistState() {
     var payload = JSON.stringify({
-      version: 1, checked: state.checked, theme: state.theme, updatedAt: new Date().toISOString()
+      version: 1, checked: state.checked, updatedAt: new Date().toISOString()
     });
     var saved = false;
     try {
@@ -488,42 +484,27 @@
       storageMode = 'localStorage';
       saved = true;
     } catch (e) {}
-    var compact = Object.keys(state.checked).join(',') + '|' + state.theme;
+    var compact = Object.keys(state.checked).join(',');
     if (writeCookie(COOKIE_NAME, compact) && !saved) {
       storageMode = 'cookie';
       saved = true;
     }
     if (!saved) storageMode = 'memory';
-    updateStorageIndicator(true);
+    updateStorageIndicator();
   }
 
-  function updateStorageIndicator(justSaved) {
+  function updateStorageIndicator() {
     var dot = document.getElementById('save-dot');
     var text = document.getElementById('save-status-text');
     var banner = document.getElementById('storage-banner');
-    if (storageMode === 'localStorage') {
+    if (storageMode === 'localStorage' || storageMode === 'cookie') {
       dot.classList.remove('warn');
-      text.textContent = justSaved ? 'Saved' : 'Auto-saved';
-      banner.classList.remove('visible');
-    } else if (storageMode === 'cookie') {
-      dot.classList.remove('warn');
-      text.textContent = justSaved ? 'Saved (cookie)' : 'Cookie sync';
+      text.textContent = 'Checklist progress automatically saved';
       banner.classList.remove('visible');
     } else {
       dot.classList.add('warn');
       text.textContent = 'Session only';
       banner.classList.add('visible');
-    }
-  }
-
-  function applyTheme() {
-    var root = document.documentElement;
-    if (state.theme === 'dark') {
-      root.setAttribute('data-theme', 'dark');
-      replaceIcon(document.getElementById('theme-icon'), 'light_mode');
-    } else {
-      root.removeAttribute('data-theme');
-      replaceIcon(document.getElementById('theme-icon'), 'dark_mode');
     }
   }
 
@@ -1290,12 +1271,6 @@
       }
     });
 
-    document.getElementById('btn-theme').addEventListener('click', function () {
-      state.theme = state.theme === 'dark' ? 'light' : 'dark';
-      applyTheme();
-      persistState();
-    });
-
     var heroEl = document.getElementById('hero-card');
     var stickyBar = document.getElementById('sticky-score-bar');
     var titleEl = document.getElementById('site-title');
@@ -1317,10 +1292,6 @@
           var parsed = JSON.parse(ev.newValue);
           if (parsed && parsed.checked) {
             state.checked = parsed.checked;
-            if (parsed.theme === 'dark' || parsed.theme === 'light') {
-              state.theme = parsed.theme;
-              applyTheme();
-            }
             syncCheckboxesFromState();
           }
         } catch (e) {}
@@ -1382,7 +1353,6 @@
   // Boot & idle-prefetch illustrated walkthrough guides after first paint
   applyDynamicBrand();
   detectAndLoadStorage();
-  applyTheme();
   renderChecklist();
   updateMetrics();
   applyFilters();

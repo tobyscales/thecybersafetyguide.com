@@ -697,7 +697,7 @@ window.__PCC_GUIDES__ = Object.assign(window.__PCC_GUIDES__ || {}, {
     "tip": "A freeze doesn’t change your credit score or affect the cards you already have. If you apply for a loan later, you can lift it for a few days."
   },
   "password-manager": {
-    "why": "When a small store gets hacked, thieves take the passwords they find and try them at banks. If every site has its own password, the trouble stays at that one store.",
+    "why": "When a small store gets hacked, thieves take the passwords they find and try them at banks. If every site has its own password, the trouble stays at that one store. Your browser can save passwords too, but it’s built mainly for websites. A separate app also has room for your app logins, Wi-Fi passwords, and recovery codes. You can unlock it on an iPhone, an Android phone, a Mac, or a Windows PC, whichever browser you use.",
     "providers": [
       {
         "id": "bitwarden",
