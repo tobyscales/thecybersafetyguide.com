@@ -508,6 +508,69 @@
     }
   }
 
+  // Confetti from the rings when the last step is checked. Skipped for visitors who prefer less motion.
+  function celebrate() {
+    if (document.getElementById('confetti') || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var rings = document.getElementById('rings');
+    var canvas = document.createElement('canvas');
+    canvas.id = 'confetti';
+    canvas.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(canvas);
+
+    var offscreen = rings.getBoundingClientRect().top < 48;
+    if (offscreen) window.scrollTo({ top: 0, behavior: 'smooth' });
+    setTimeout(function () {
+      var w = window.innerWidth, h = window.innerHeight, dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = w * dpr;
+      canvas.height = h * dpr;
+      var ctx = canvas.getContext('2d');
+      var css = getComputedStyle(document.documentElement);
+      var colors = ['--p1', '--p2', '--p3', '--emerald'].map(function (v) { return css.getPropertyValue(v).trim(); });
+      var box = rings.getBoundingClientRect();
+      var cx = box.left + box.width / 2, cy = box.top + box.height / 2;
+      var bits = [];
+      for (var i = 0; i < 110; i++) {
+        var angle = Math.random() * Math.PI * 2, speed = 160 + Math.random() * 460;
+        bits.push({
+          x: cx + Math.cos(angle) * box.width * 0.45, y: cy + Math.sin(angle) * box.height * 0.45,
+          vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed - 260,
+          size: 5 + Math.random() * 5, spin: Math.random() * 6, turn: (Math.random() - 0.5) * 14,
+          color: colors[i % colors.length]
+        });
+      }
+      rings.classList.add('celebrating');
+      var start = performance.now(), last = start, DURATION = 2600;
+      function frame(now) {
+        var age = now - start, dt = Math.min((now - last) / 1000, 0.05);
+        last = now;
+        if (age >= DURATION) {
+          canvas.remove();
+          rings.classList.remove('celebrating');
+          return;
+        }
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        ctx.clearRect(0, 0, w, h);
+        ctx.globalAlpha = Math.min(1, (DURATION - age) / 700);
+        bits.forEach(function (b) {
+          b.vy += 620 * dt;
+          b.vx *= 1 - 1.1 * dt;
+          b.x += b.vx * dt;
+          b.y += b.vy * dt;
+          b.spin += b.turn * dt;
+          ctx.save();
+          ctx.translate(b.x, b.y);
+          ctx.rotate(b.spin);
+          ctx.scale(1, Math.cos(b.spin * 1.7));
+          ctx.fillStyle = b.color;
+          ctx.fillRect(-b.size / 2, -b.size / 3, b.size, b.size * 0.66);
+          ctx.restore();
+        });
+        requestAnimationFrame(frame);
+      }
+      requestAnimationFrame(frame);
+    }, offscreen ? 450 : 0);
+  }
+
   function showUndoToast(item) {
     lastCheckedId = item.id;
     var toast = document.getElementById('undo-toast');
@@ -670,6 +733,7 @@
             slot.style.maxHeight = '';
             placeSlots();
             showUndoToast(item);
+            if (ITEMS.every(function (it) { return state.checked[it.id]; })) celebrate();
           }, 700);
           dismissTimers[item.id] = [t1, t2, t3];
         } else {
