@@ -4,27 +4,26 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>The Cyber Safety Guide</title>
-  <meta name="description" content="15 practical steps to lock down your accounts, devices, and home network, with illustrated step-by-step walkthroughs.">
+  <meta name="description" content="15 steps to lock down your accounts, devices, and home network, with pictures for each one.">
   <link rel="canonical" href="https://thecybersafetyguide.com/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="The Cyber Safety Guide">
   <meta property="og:title" content="The Cyber Safety Guide">
-  <meta property="og:description" content="15 practical steps to lock down your accounts, devices, and home network, with illustrated walkthroughs.">
+  <meta property="og:description" content="15 steps to lock down your accounts, devices, and home network, with pictures for each one.">
   <meta property="og:url" content="https://thecybersafetyguide.com/">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="The Cyber Safety Guide">
-  <meta name="twitter:description" content="15 practical steps to lock down your accounts, devices, and home network, with illustrated walkthroughs.">
+  <meta name="twitter:description" content="15 steps to lock down your accounts, devices, and home network, with pictures for each one.">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2316A34A' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z'/%3E%3Cpath d='M9 12l2 2 4-4'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/styles.css">
 </head>
 <body>
   <div class="sticky-score-bar" id="sticky-score-bar" aria-hidden="true">
     <div class="sticky-score-inner">
-      <span class="sticky-pct" id="sticky-pct">0%</span>
-      <span class="posture-pill sticky-pill" id="sticky-pill">Not Started</span>
+      <span class="sticky-title" id="sticky-title"></span>
       <div class="sticky-track-wrap">
         <div class="progress-track" id="sticky-progressbar">
           <div class="progress-segment" id="sticky-seg-p1"><div class="progress-fill fill-p1" id="sticky-bar-p1"></div></div>
@@ -32,7 +31,7 @@
           <div class="progress-segment" id="sticky-seg-p3"><div class="progress-fill fill-p3" id="sticky-bar-p3"></div></div>
         </div>
       </div>
-      <span class="sticky-count" id="sticky-count">0/15</span>
+      <span class="sticky-count" id="sticky-count">0 of 15 done</span>
     </div>
   </div>
 
@@ -40,7 +39,7 @@
     <header class="editorial-header">
       <div class="header-main">
         <h1 id="site-title">The Cyber Safety Guide</h1>
-        <p class="editorial-sub">15 practical steps to lock down your accounts, devices, and home network -- start at the top.</p>
+        <p class="editorial-sub">15 steps to lock down your accounts, devices, and home network. Start at the top.</p>
       </div>
       <div class="utility-bar" id="top-actions">
         <span class="save-pill" id="save-pill" title="Your checkmarks are stored locally in this browser">
@@ -54,10 +53,10 @@
     </header>
 
     <main>
-      <section class="hero-card" id="hero-card" aria-label="Security impact progress">
+      <section class="hero-card" id="hero-card" aria-label="Your progress">
         <div class="hero-grid">
-          <div class="rings-wrap" aria-hidden="true">
-            <svg class="rings-svg" viewBox="0 0 180 180">
+          <div class="rings-wrap" id="rings" role="img" aria-label="0 of 15 done">
+            <svg class="rings-svg" aria-hidden="true" viewBox="0 0 180 180">
               <circle class="ring-bg" cx="90" cy="90" r="80" stroke="var(--p3-track)" />
               <circle class="ring-fg" id="ring-p3" cx="90" cy="90" r="80" stroke="var(--p3)" transform="rotate(-90 90 90)" stroke-dasharray="502.65" stroke-dashoffset="502.65" />
               <circle class="ring-bg" cx="90" cy="90" r="67" stroke="var(--p2-track)" />
@@ -66,33 +65,15 @@
               <circle class="ring-fg" id="ring-p1" cx="90" cy="90" r="54" stroke="var(--p1)" transform="rotate(-90 90 90)" stroke-dasharray="339.29" stroke-dashoffset="339.29" />
             </svg>
             <div class="rings-center">
-              <div class="hero-pct" id="impact-pct">0%</div>
-              <span class="hero-pct-lbl">Impact</span>
+              <div class="hero-count" id="done-count">0</div>
+              <span class="hero-count-lbl" id="done-total">of 15 done</span>
             </div>
           </div>
 
           <div class="hero-right">
-            <div class="hero-top">
-              <div class="hero-title-group">
-                <h2 class="hero-heading">Close Your Security Rings</h2>
-                <span class="posture-pill" id="posture-pill">Not Started</span>
-              </div>
-              <span class="completed-summary" id="completed-summary">0 of 15 done · 0/52 pts</span>
-            </div>
-
-            <p class="posture-copy" id="posture-copy">Start with the 5 Critical steps. They block most real-world account takeovers.</p>
-
-            <div class="progress-track" id="overall-progressbar" role="progressbar" aria-label="Security impact progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
-              <div class="progress-segment" id="seg-p1"><div class="progress-fill fill-p1" id="bar-p1"></div></div>
-              <div class="progress-segment" id="seg-p2"><div class="progress-fill fill-p2" id="bar-p2"></div></div>
-              <div class="progress-segment" id="seg-p3"><div class="progress-fill fill-p3" id="bar-p3"></div></div>
-            </div>
-
-            <div class="next-step-hint" id="next-step-hint">
-              <span id="next-step-icon" aria-hidden="true"></span>
-              <span class="next-step-text" id="next-step-text"></span>
-              <span class="next-step-lift" id="next-step-lift"></span>
-            </div>
+            <h2 class="hero-heading">Your progress</h2>
+            <p class="posture-copy" id="posture-copy">Start with the 5 Critical steps. They matter most.</p>
+            <p class="next-step-hint is-hidden" id="next-step-hint"></p>
           </div>
         </div>
 
@@ -107,8 +88,6 @@
             <div class="milestone-name"><span class="priority-dot dot-p1"></span><span>Critical</span></div>
             <span class="milestone-count" id="chip-count-p1">0/5</span>
           </div>
-          <span class="milestone-step" id="step-p1">Inner Ring · 48% of score</span>
-          <div class="milestone-bar"><div class="milestone-fill fill-p1" id="mfill-p1"></div></div>
         </button>
 
         <button type="button" class="milestone-card" id="chip-p2" data-priority="2" aria-pressed="false">
@@ -116,8 +95,6 @@
             <div class="milestone-name"><span class="priority-dot dot-p2"></span><span>High</span></div>
             <span class="milestone-count" id="chip-count-p2">0/4</span>
           </div>
-          <span class="milestone-step" id="step-p2">Middle Ring · 29% of score</span>
-          <div class="milestone-bar"><div class="milestone-fill fill-p2" id="mfill-p2"></div></div>
         </button>
 
         <button type="button" class="milestone-card" id="chip-p3" data-priority="3" aria-pressed="false">
@@ -125,8 +102,6 @@
             <div class="milestone-name"><span class="priority-dot dot-p3"></span><span>Advanced Security Measures</span></div>
             <span class="milestone-count" id="chip-count-p3">0/6</span>
           </div>
-          <span class="milestone-step" id="step-p3">Outer Ring · 23% of score</span>
-          <div class="milestone-bar"><div class="milestone-fill fill-p3" id="mfill-p3"></div></div>
         </button>
       </section>
 
@@ -154,6 +129,7 @@
       <a href="https://www.ic3.gov/" target="_blank" rel="noopener noreferrer">FBI IC3 ↗</a>
       <a href="https://www.ncsc.gov.uk/collection/phishing-scams" target="_blank" rel="noopener noreferrer">UK NCSC ↗</a>
       <a href="https://www.europol.europa.eu/report-a-crime/report-cybercrime-online" target="_blank" rel="noopener noreferrer">EU Europol ↗</a>
+      <span class="last-updated">Maintained by <a href="https://www.tobyscales.com/" target="_blank" rel="noopener noreferrer">Toby Scales</a>. Last updated December 2026.</span>
     </footer>
   </div>
 
@@ -176,7 +152,6 @@
     </div>
     <div class="drawer-body" id="drawer-body"></div>
     <div class="drawer-ftr">
-      <span class="drawer-impact" id="drawer-impact"></span>
       <button type="button" class="drawer-complete-btn" id="btn-drawer-complete">
         <span id="drawer-complete-ico" aria-hidden="true"></span>
         <span id="drawer-complete-lbl">Mark Complete</span>
@@ -204,7 +179,7 @@
           "points": 5,
           "time": "10 min",
           "title": "Secure your primary email address",
-          "summary": "Lock down your inbox with MFA, remove unknown devices, and check forwarding rules.",
+          "summary": "This is the account that can reset most of your other passwords, so do it first. Turn on MFA, then check for two things: devices you don’t recognize and forwarding rules you didn’t create.",
           "links": [
             {
               "label": "Google Security Checkup",
@@ -236,7 +211,7 @@
           "points": 5,
           "time": "10 min",
           "title": "Secure your mobile phone number",
-          "summary": "Set a carrier account PIN and Number Lock to block SIM swaps.",
+          "summary": "Thieves can move your number to their own phone and get your login codes. A carrier account PIN and Number Lock help stop these SIM swaps.",
           "links": [
             {
               "label": "Verizon Number Lock",
@@ -256,7 +231,7 @@
             },
             {
               "label": "Wireless Account Lock Guide",
-              "url": "https://www.att.com/support/article/wireless/KM1488734/"
+              "url": "https://www.att.com/support/article/wireless/000102016/"
             },
             {
               "label": "T-Mobile SIM Swap Lock",
@@ -327,8 +302,8 @@
           "priority": 1,
           "points": 5,
           "time": "15 min",
-          "title": "Freeze your credit & check your free reports",
-          "summary": "Place free US credit freezes at all three bureaus to block new loans, and review baseline reports.",
+          "title": "Freeze your credit",
+          "summary": "A credit freeze makes it much harder to open a loan in your name. It’s free at all three bureaus in the US. While you’re there, look over your credit reports.",
           "links": [
             {
               "label": "myEquifax Freeze",
@@ -380,7 +355,7 @@
           "points": 5,
           "time": "15 min",
           "title": "Use a password manager with unique passwords",
-          "summary": "Generate unique 16+ character logins and store random security-question answers in your vault.",
+          "summary": "You only have to remember one. The app makes up a different password for every site and fills it in for you.",
           "links": [
             {
               "label": "Bitwarden Vault",
@@ -411,7 +386,7 @@
           "priority": 2,
           "points": 4,
           "time": "10 min",
-          "title": "Enable bank alerts, bookmark portals & use credit",
+          "title": "Protect your bank accounts",
           "summary": "Turn on instant transaction alerts, bookmark bank URLs, and pay with credit or mobile wallets. Going forward, ONLY access your bank accounts through those bookmarks (never from an email, even if it appears legitimate).",
           "links": [
             {
@@ -427,7 +402,7 @@
               "url": "https://global.americanexpress.com/account-management/alerts"
             }
           ],
-          "steps": "In each bank/card app, enable push/SMS alerts for charges, transfers, and new logins -- investigate even $1 test charges immediately. Save direct bookmarks for banks instead of clicking search ads, and skip saving raw card numbers on retail sites."
+          "steps": "In each bank/card app, enable push/SMS alerts for charges, transfers, and new logins. Look into even $1 charges you don’t recognize. Save direct bookmarks for banks instead of clicking search ads, and skip saving raw card numbers on retail sites."
         },
         {
           "id": "phishing-deepfake-defense",
@@ -435,8 +410,8 @@
           "priority": 2,
           "points": 4,
           "time": "Ongoing",
-          "title": "Verify urgent links, QR codes & AI voice calls",
-          "summary": "Confirm unexpected requests directly via official channels and set a family safe word.",
+          "title": "Double-check urgent messages and calls",
+          "summary": "Scammers rush you so you won’t check. Hang up or close the message, then contact the company yourself. AI voice calls can sound just like a relative, so agree on a family safe word.",
           "links": [
             {
               "label": "CISA Phishing Tips",
@@ -455,8 +430,8 @@
           "priority": 2,
           "points": 4,
           "time": "5 min",
-          "title": "Install an ad blocker & turn on Safe Browsing",
-          "summary": "Block malicious ads with a trusted content blocker and keep phishing warnings enabled.",
+          "title": "Install an ad blocker",
+          "summary": "Some of the ads at the top of search results are fakes that lead to scams, and an ad blocker hides them. Keep Safe Browsing on as well. It warns you before you open a dangerous page.",
           "links": [
             {
               "label": "Install uBlock Origin Lite",
@@ -475,11 +450,7 @@
               "url": "https://support.mozilla.org/en-US/kb/enhanced-tracking-protection-firefox-desktop"
             },
             {
-              "label": "Install uBlock Origin (Edge)",
-              "url": "https://microsoftedge.microsoft.com/addons/detail/ublock-origin/odfafepnkmbhccpbejgmiehpchacaeak"
-            },
-            {
-              "label": "uBlock Origin Lite (MV3 Fallback)",
+              "label": "Install uBlock Origin Lite (Edge)",
               "url": "https://microsoftedge.microsoft.com/addons/detail/ublock-origin-lite/cimighlppcgcoapaliogpjjdehbnofhn"
             },
             {
@@ -491,7 +462,7 @@
               "url": "https://support.microsoft.com/en-us/edge/how-can-smartscreen-help-protect-me-in-microsoft-edge"
             }
           ],
-          "steps": "Never click past browser HTTPS certificate warnings, and prune browser extensions down to tools you actively recognize and trust."
+          "steps": "Never click past browser HTTPS certificate warnings, and remove browser extensions you don’t recognize."
         },
         {
           "id": "auto-updates",
@@ -526,97 +497,13 @@
           "steps": "Attackers reverse-engineer new patches within hours to target unpatched devices. Retire old hardware that no longer receives security updates and keep built-in antivirus protection enabled."
         },
         {
-          "id": "disk-encryption-findmy",
+          "id": "prune-apps-oauth",
           "rank": 10,
           "priority": 3,
-          "points": 2,
+          "points": 3,
           "time": "10 min",
-          "title": "Lock, encrypt & enable Find My on all devices",
-          "summary": "Use a 6+ digit passcode with biometrics, confirm disk encryption, and enable remote wipe.",
-          "links": [
-            {
-              "label": "macOS FileVault Guide",
-              "url": "https://support.apple.com/en-us/102555"
-            },
-            {
-              "label": "iCloud Find Devices",
-              "url": "https://www.icloud.com/find"
-            },
-            {
-              "label": "Apple Find My Guide",
-              "url": "https://support.apple.com/en-us/102648"
-            },
-            {
-              "label": "iPhone Passcode Guide",
-              "url": "https://support.apple.com/en-us/119586"
-            },
-            {
-              "label": "BitLocker Recovery Keys",
-              "url": "https://account.microsoft.com/devices/recoverykey"
-            },
-            {
-              "label": "Microsoft Find My Device",
-              "url": "https://account.microsoft.com/devices/find-my-device"
-            },
-            {
-              "label": "Windows BitLocker Guide",
-              "url": "https://support.microsoft.com/en-us/windows/security/encryption/device-encryption-in-windows"
-            },
-            {
-              "label": "Windows Hello Guide",
-              "url": "https://support.microsoft.com/en-us/windows/security/configure-windows-hello"
-            },
-            {
-              "label": "Google Find My Device",
-              "url": "https://www.google.com/android/find/"
-            },
-            {
-              "label": "Android Screen Lock Guide",
-              "url": "https://support.google.com/android/answer/9079129"
-            }
-          ],
-          "steps": "Set auto-lock to 1–5 minutes, replace weak 4-digit PINs, turn on FileVault/BitLocker, and save your recovery keys inside your password manager."
-        },
-        {
-          "id": "encrypted-backups",
-          "rank": 11,
-          "priority": 3,
-          "points": 2,
-          "time": "15 min",
-          "title": "Set up automated encrypted backups",
-          "summary": "Back up key files automatically to cloud storage (with end-to-end encryption enabled where available) and an offline drive.",
-          "links": [
-            {
-              "label": "iCloud Backup Guide",
-              "url": "https://support.apple.com/en-us/108366"
-            },
-            {
-              "label": "Time Machine Guide",
-              "url": "https://support.apple.com/en-us/104984"
-            },
-            {
-              "label": "Windows Backup Guide",
-              "url": "https://support.microsoft.com/en-us/windows/back-up-and-restore-with-windows-backup-87a81f8a-78fa-456e-b521-ac0560e32338"
-            },
-            {
-              "label": "Android Backup Guide",
-              "url": "https://support.google.com/android/answer/2819582"
-            },
-            {
-              "label": "Backblaze Personal",
-              "url": "https://www.backblaze.com/cloud-backup/personal"
-            }
-          ],
-          "steps": "Use the 3-2-1 rule: 3 copies of important files, on 2 different media, with 1 offsite/cloud copy. Keep your external drive disconnected between backups so ransomware cannot encrypt it."
-        },
-        {
-          "id": "prune-apps-oauth",
-          "rank": 12,
-          "priority": 3,
-          "points": 2,
-          "time": "10 min",
-          "title": "Prune unused apps, OAuth access & permissions",
-          "summary": "Use official stores, delete dormant apps, revoke old OAuth links, and trim AirDrop/location access.",
+          "title": "Remove apps you no longer use",
+          "summary": "An app you tried once may still be able to read your email or see where you are. Delete what you don’t use, and check what’s still connected to your Google and Microsoft accounts.",
           "links": [
             {
               "label": "Google App Connections",
@@ -647,12 +534,12 @@
         },
         {
           "id": "social-media-privacy",
-          "rank": 13,
+          "rank": 11,
           "priority": 3,
-          "points": 2,
+          "points": 3,
           "time": "10 min",
-          "title": "Tighten social media privacy & limit public PII",
-          "summary": "Restrict profile visibility, hide personal details, and post travel photos after returning home.",
+          "title": "Make your social media private",
+          "summary": "Birthdays, hometowns, and travel plans help scammers pretend to know you. Limit who can see your profile, and wait until you’re home to post the trip photos.",
           "links": [
             {
               "label": "Privacy Settings Hub",
@@ -686,41 +573,13 @@
           "steps": "Remove public birthdates, phone numbers, and addresses, delete dormant accounts, opt out of third-party data sharing, and never reuse personal passwords on shared streaming accounts."
         },
         {
-          "id": "breach-check",
-          "rank": 14,
-          "priority": 3,
-          "points": 2,
-          "time": "5 min",
-          "title": "Check for breached emails & leaked passwords",
-          "summary": "Scan for past data breaches, enable alerts, and rotate any exposed or reused logins.",
-          "links": [
-            {
-              "label": "Have I Been Pwned",
-              "url": "https://haveibeenpwned.com/"
-            },
-            {
-              "label": "Sign Up for Notify Me",
-              "url": "https://haveibeenpwned.com/NotifyMe"
-            },
-            {
-              "label": "Google Password Checkup",
-              "url": "https://passwords.google.com/checkup/start"
-            },
-            {
-              "label": "Apple Passwords Guide",
-              "url": "https://support.apple.com/guide/iphone/automatically-fill-in-strong-passwords-iphf9219d8c9/ios"
-            }
-          ],
-          "steps": "Credential-stuffing bots automatically test leaked email/password pairs across banking and shopping sites. Change any compromised password -- and anywhere else you ever reused it."
-        },
-        {
           "id": "harden-home-wifi",
-          "rank": 15,
+          "rank": 12,
           "priority": 3,
-          "points": 2,
+          "points": 3,
           "time": "15 min",
-          "title": "Harden home Wi-Fi & enable protective DNS",
-          "summary": "Change default router logins, enable WPA3, isolate guests/IoT, and set malware-blocking DNS.",
+          "title": "Secure your home Wi-Fi",
+          "summary": "Start by changing the password your router came with. Then turn on WPA3, set up a guest network for visitors and smart-home gadgets, and switch to a DNS that blocks malware.",
           "links": [
             {
               "label": "CISA Home Network Security",
@@ -752,6 +611,118 @@
             }
           ],
           "steps": "In your router admin settings: replace default admin/Wi-Fi passwords, turn on firmware updates, disable Remote Management/WPS/UPnP, put smart-home gadgets on a Guest/IoT network, and set WAN DNS to Quad9 (9.9.9.9), Cloudflare (1.1.1.2), AdGuard DNS (94.140.14.14), or NextDNS."
+        },
+        {
+          "id": "disk-encryption-findmy",
+          "rank": 13,
+          "priority": 3,
+          "points": 2,
+          "time": "10 min",
+          "title": "Lock and encrypt your devices",
+          "summary": "Use a passcode of at least 6 digits and check that disk encryption is on. With Find My turned on, you can also lock or erase a lost phone or laptop from somewhere else.",
+          "links": [
+            {
+              "label": "macOS FileVault Guide",
+              "url": "https://support.apple.com/guide/mac-help/protect-data-on-your-mac-with-filevault-mh11785/mac"
+            },
+            {
+              "label": "iCloud Find Devices",
+              "url": "https://www.icloud.com/find"
+            },
+            {
+              "label": "Apple Find My Guide",
+              "url": "https://support.apple.com/en-us/102648"
+            },
+            {
+              "label": "iPhone Passcode Guide",
+              "url": "https://support.apple.com/en-us/119586"
+            },
+            {
+              "label": "BitLocker Recovery Keys",
+              "url": "https://account.microsoft.com/devices/recoverykey"
+            },
+            {
+              "label": "Microsoft Find My Device",
+              "url": "https://account.microsoft.com/devices/find-my-device"
+            },
+            {
+              "label": "Windows BitLocker Guide",
+              "url": "https://support.microsoft.com/en-us/windows/security/encryption/device-encryption-in-windows"
+            },
+            {
+              "label": "Windows Hello Guide",
+              "url": "https://support.microsoft.com/en-us/windows/security/configure-windows-hello"
+            },
+            {
+              "label": "Google Find Hub",
+              "url": "https://www.google.com/android/find/"
+            },
+            {
+              "label": "Android Screen Lock Guide",
+              "url": "https://support.google.com/android/answer/9079129"
+            }
+          ],
+          "steps": "Set auto-lock to 1–5 minutes, replace weak 4-digit PINs, turn on FileVault/BitLocker, and save your recovery keys inside your password manager."
+        },
+        {
+          "id": "encrypted-backups",
+          "rank": 14,
+          "priority": 3,
+          "points": 2,
+          "time": "15 min",
+          "title": "Back up your files automatically",
+          "summary": "Keep one copy in the cloud and one on an offline drive. That way ransomware or a spilled coffee can’t take all your photos at once. If your cloud service offers end-to-end encryption, turn it on.",
+          "links": [
+            {
+              "label": "iCloud Backup Guide",
+              "url": "https://support.apple.com/en-us/108366"
+            },
+            {
+              "label": "Time Machine Guide",
+              "url": "https://support.apple.com/en-us/104984"
+            },
+            {
+              "label": "Windows Backup Guide",
+              "url": "https://support.microsoft.com/en-us/windows/back-up-and-restore-with-windows-backup-87a81f8a-78fa-456e-b521-ac0560e32338"
+            },
+            {
+              "label": "Android Backup Guide",
+              "url": "https://support.google.com/android/answer/2819582"
+            },
+            {
+              "label": "Backblaze Personal",
+              "url": "https://www.backblaze.com/cloud-backup/personal"
+            }
+          ],
+          "steps": "Use the 3-2-1 rule: 3 copies of important files, on 2 different media, with 1 offsite/cloud copy. Keep your external drive disconnected between backups so ransomware cannot encrypt it."
+        },
+        {
+          "id": "breach-check",
+          "rank": 15,
+          "priority": 3,
+          "points": 2,
+          "time": "5 min",
+          "title": "Check for leaked passwords",
+          "summary": "When a company is hacked, your password can end up in someone else’s hands. Look up your email address to find out, and sign up for free alerts about the next data breach. If a password leaked, change it everywhere you used it.",
+          "links": [
+            {
+              "label": "Have I Been Pwned",
+              "url": "https://haveibeenpwned.com/"
+            },
+            {
+              "label": "Sign Up for Notify Me",
+              "url": "https://haveibeenpwned.com/NotifyMe"
+            },
+            {
+              "label": "Google Password Checkup",
+              "url": "https://passwords.google.com/checkup/start"
+            },
+            {
+              "label": "Apple Passwords Guide",
+              "url": "https://support.apple.com/guide/iphone/automatically-fill-in-strong-passwords-iphf9219d8c9/ios"
+            }
+          ],
+          "steps": "Credential-stuffing bots automatically test leaked email/password pairs across banking and shopping sites. Change any compromised password, and anywhere else you used it."
         }
       ];
     /* __ITEMS_DATA_END__ */

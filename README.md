@@ -1,6 +1,6 @@
 # The Cyber Safety Guide
 
-Zero-build static SPA (`index.html` + `assets/`) presenting 15 high-impact personal cybersecurity actions with illustrated step-by-step walkthroughs. Hosted on GitHub Pages and compatible with Google Sites **Embed by URL**.
+Zero-build static SPA (`index.html` + `assets/`) with 15 steps to lock down your accounts, devices, and home network, with pictures for each one. Hosted on GitHub Pages and compatible with Google Sites **Embed by URL**.
 
 ## Automated Mirror Sync
 Every push to `main` automatically syncs the static bundle to `tobyscales/thecybersafetyguide.com` via `.github/workflows/sync-mirror.yml`, rewriting static branding (`<title>`, `<h1>`, OpenGraph/Twitter tags, canonical URL, and `CNAME`) for `thecybersafetyguide.com`.

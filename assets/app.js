@@ -14,84 +14,80 @@
     'social-media-privacy': true, 'breach-check': true, 'harden-home-wifi': true
   };
 
-  // Reversed inside-out concentric security rings:
-  // Inner (core) = Critical (r=54), Middle = High (r=67), Outer = Advanced Security Measures (r=80)
+  // Rings run inside out: Critical is the center ring, Advanced is the outer one.
   var PRIORITIES = [
     {
-      id: 1, name: 'Critical', ringLabel: 'Inner Ring', ringRadius: 54,
-      defaultPoints: 4, dotClass: 'dot-p1',
-      desc: 'Inner core ring -- stops most account takeovers, SIM swaps, and identity theft.',
-      clearedMsg: 'Inner Critical ring closed -- your core accounts and identity are locked down.'
+      id: 1, name: 'Critical', ringRadius: 54, defaultPoints: 4,
+      desc: 'Protects your email, phone number, money, and passwords.',
+      clearedMsg: 'All Critical steps done.'
     },
     {
-      id: 2, name: 'High', ringLabel: 'Middle Ring', ringRadius: 67,
-      defaultPoints: 3, dotClass: 'dot-p2',
-      desc: 'Middle ring -- bank alerts, scam verification, browser defense, and automatic updates.',
-      clearedMsg: 'Middle High ring closed -- alerts, scam defenses, browser protection, and updates are all set.'
+      id: 2, name: 'High', ringRadius: 67, defaultPoints: 3,
+      desc: 'Catches fraud early and blocks common scams.',
+      clearedMsg: 'All High steps done.'
     },
     {
-      id: 3, name: 'Advanced Security Measures', ringLabel: 'Outer Ring', ringRadius: 80,
-      defaultPoints: 2, dotClass: 'dot-p3',
-      desc: 'Outer ring -- device encryption, offline backups, app permissions, privacy, breach checks, and home Wi-Fi.',
-      clearedMsg: 'Outer Advanced Security Measures ring closed -- all steps complete.'
+      id: 3, name: 'Advanced Security Measures', ringRadius: 80, defaultPoints: 2,
+      desc: 'Protects your devices, files, privacy, and home network.',
+      clearedMsg: 'All Advanced steps done.'
     }
   ];
 
   // Plain-English glossary for cyber-specific terms (first occurrence per card/drawer block)
   var GLOSSARY = [
-    { key: 'sim-swap', title: 'SIM Swap', re: /\bSIM[- ]swap(?:ping|s)?\b/i, body: 'A scam where an attacker tricks your phone carrier into moving your phone number onto their SIM card. Once they have your number, they receive your text-message login and bank reset codes instead of you.' },
-    { key: 'number-lock', title: 'Number Lock / Port-Out Lock', re: /\b(?:Number Lock|Port[- ]Out(?: Protection| PIN)?|PAC lock)\b/i, body: 'A free carrier safety switch that blocks anyone from transferring your phone number to another carrier or SIM without you first unlocking it and verifying your identity.' },
-    { key: 'carrier-pin', title: 'Carrier Account PIN', re: /\bcarrier account PIN\b/i, body: 'A secret passcode you set with your mobile provider. Support reps must ask for it before making account changes, stopping impostors from hijacking your line over the phone.' },
-    { key: 'mfa', title: 'MFA (Multi-Factor Authentication)', re: /\b(?:MFA|2FA|two-factor authentication|two-step verification)\b/i, body: 'A second lock beyond your password -- like an app code, Face ID, or a security key. Even if a thief steals your password in a leak, they still cannot log in without that second check.' },
-    { key: 'second-factor', title: 'Second Factor', re: /\bsecond factor\b/i, body: 'An extra proof of identity besides your password -- usually something you have (your phone or a security key) or something you are (your fingerprint or face).' },
-    { key: 'passkey', title: 'Passkey', re: /\bpasskeys?\b/i, body: 'A modern replacement for passwords stored safely on your device and unlocked with Face ID, Touch ID, or your PIN. Because it only works on the real website, fake phishing sites cannot steal it.' },
-    { key: 'hardware-key', title: 'Hardware Security Key', re: /\b(?:hardware (?:security )?keys?|FIDO2)\b/i, body: 'A tiny physical USB/NFC key (like a YubiKey) you tap to sign in. It is the gold standard for account protection because a hacker across the world cannot tap your physical key.' },
-    { key: 'auth-app', title: 'Authenticator App', re: /\b(?:authenticator apps?|TOTP)\b/i, body: 'A phone app (like Google Authenticator) that generates a fresh 6-digit login code every 30 seconds offline. Unlike text messages, attackers cannot intercept these codes with a SIM swap.' },
-    { key: 'sms', title: 'SMS (Text Messages)', re: /\bSMS\b/, body: 'Standard mobile text messages. They are better than having no second factor at all, but weaker than apps or passkeys because attackers can steal them via SIM swaps or trick you into reading them aloud.' },
-    { key: 'forwarding', title: 'Forwarding Rules', re: /\b(?:auto-)?forwarding rules?\b/i, body: 'Email filters that silently copy incoming mail to another address. After breaking into an inbox, hackers often add a hidden forwarding rule so they can keep reading your password-reset emails even after you change your password.' },
-    { key: 'credit-freeze', title: 'Credit Freeze', re: /\b(?:credit|security) freezes?\b|\bfree freezes?\b/i, body: 'A free lock on your credit file that stops banks and lenders from checking your credit to open new loans or credit cards in your name. It does not hurt your credit score or affect existing cards.' },
-    { key: 'credit-bureau', title: 'Credit Bureaus', re: /\b(?:three |credit )bureaus?\b/i, body: 'The three major US agencies (Equifax, Experian, and TransUnion) that track your credit history. Because different lenders check different agencies, you need to freeze all three.' },
-    { key: 'thaw', title: 'Temporary Thaw', re: /\bthaw\b/i, body: 'Briefly lifting your credit freeze (for example, 1-3 days) when you are actually applying for a mortgage, car loan, or credit card. It automatically locks back up afterward.' },
-    { key: 'synthetic-id', title: 'Synthetic Identity Fraud', re: /\bsynthetic identity fraud\b/i, body: 'When criminals combine a real person’s Social Security number (often a child’s unused one) with a fake name and birthdate to build a brand-new credit profile and take out loans.' },
-    { key: 'pw-manager', title: 'Password Manager', re: /\bpassword manager\b/i, body: 'An encrypted digital safe (like Bitwarden or 1Password) that creates and remembers a unique, random password for every website. It also refuses to auto-fill on lookalike scam sites.' },
-    { key: 'vault', title: 'Password Vault', re: /\bvault\b/i, body: 'Your locked, encrypted collection of saved logins, recovery codes, and notes inside a password manager -- opened with a single strong master passphrase only you know.' },
-    { key: 'passphrase', title: 'Master Passphrase', re: /\bpassphrase\b/i, body: 'A long password made of 4-5 unrelated random words (like copper-lantern-fjord-velvet). Much easier for humans to remember than garbled symbols, yet far harder for computers to guess.' },
-    { key: 'os', title: 'OS (Operating System)', re: /\bOS\b/, body: 'The core software that runs your device -- iOS on iPhone, macOS on Mac, Windows on PC, or Android on Android phones. Keeping it updated closes flaws that attackers use to take over devices.' },
-    { key: 'patches', title: 'Security Patches', re: /\bsecurity patches?\b/i, body: 'Software fixes that plug newly discovered security holes. Once a company releases a patch, hackers study it within hours to attack anyone who has not updated yet.' },
-    { key: 'zero-day', title: 'Zero-Day Flaw', re: /\bzero-day\b/i, body: 'A newly discovered software bug that attackers find and exploit before the maker has had time to build and ship a fix.' },
-    { key: 'disk-encryption', title: 'Disk Encryption', re: /\b(?:full-)?disk encryption\b/i, body: 'Scrambles every file on your laptop or phone so it is unreadable gibberish without your password or passcode. If your device is stolen, thieves cannot pull your drive out and read your photos or taxes.' },
-    { key: 'e2ee', title: 'End-to-End Encryption', re: /\bend-to-end encryption\b/i, body: 'Data is scrambled on your device before it leaves and can only be unlocked with keys you control -- not even the cloud provider can read your files.' },
-    { key: 'encrypted', title: 'Encrypted', re: /\bencrypt(?:ed|ion)\b/i, body: 'Scrambled into unreadable code so only someone with the right password or key can view it. Protects your files if a drive is stolen or a cloud server is breached.' },
-    { key: 'offline-drive', title: 'Offline Drive', re: /\boffline drive\b/i, body: 'An external hard drive or SSD that you unplug when not actively backing up. Because it is not connected, ransomware on your computer cannot reach or wipe it.' },
-    { key: 'ransomware', title: 'Ransomware', re: /\bransomware\b/i, body: 'Malicious software that locks all your files and demands money to unlock them. Automated, disconnected backups let you wipe your device and restore everything without paying.' },
-    { key: 'mobile-wallet', title: 'Mobile Wallet', re: /\bmobile wallets?\b/i, body: 'Apps like Apple Pay and Google Pay. When you tap to pay, they send a one-time disposable code instead of your real card number -- so if a store is hacked, your card stays safe.' },
-    { key: 'tokenized', title: 'Tokenized Payments', re: /\btokenized\b/i, body: 'Replaces your actual 16-digit card number with a temporary stand-in code (token) that is useless if stolen from a merchant’s system.' },
-    { key: 'urls', title: 'URL (Web Address)', re: /\bURLs?\b/, body: 'The exact website address in your browser’s top bar (like chase.com). Bookmarking your real bank URL stops you from accidentally clicking fake lookalike links in search ads or emails.' },
-    { key: 'ach', title: 'ACH Transfer', re: /\bACH\b/, body: 'An electronic bank-to-bank transfer (used for direct deposits and bill pay). Unlike credit card fraud, stolen ACH transfers pull cash straight from your checking account.' },
-    { key: 'biometrics', title: 'Biometrics', re: /\bbiometrics?\b/i, body: 'Unlocking with a unique physical trait like Face ID, Touch ID, or a fingerprint. Faster than typing a PIN in public where a thief could watch over your shoulder.' },
-    { key: 'remote-wipe', title: 'Remote Wipe', re: /\bremote wipe\b/i, body: 'The ability to erase all your data from a lost or stolen phone or laptop over the internet (via Find My) so whoever picks it up cannot access your accounts.' },
-    { key: 'filevault-bitlocker', title: 'FileVault / BitLocker', re: /\b(?:FileVault|BitLocker)\b/i, body: 'The built-in full-disk encryption tools on Mac (FileVault) and Windows (BitLocker). Turn them on so a stolen laptop’s storage cannot be read without your login or recovery key.' },
-    { key: 'ai-voice', title: 'AI Voice Calls (Voice Cloning)', re: /\b(?:AI voice calls?|voice-cloning)\b/i, body: 'Scammers can clone a family member’s voice from just a few seconds of voicemail or social media video, then call pretending to be in an emergency. A secret family safe word stops this instantly.' },
-    { key: 'quishing', title: 'Quishing (QR Code Phishing)', re: /\bquishing\b/i, body: 'A scam where attackers paste fake QR code stickers over real ones (like on parking meters or menus) to send you to a fake payment or login page.' },
-    { key: 'spear-phishing', title: 'Spear-Phishing', re: /\bspear-phishing\b/i, body: 'A highly targeted scam email personalized with details scraped from your social media (your boss’s name, hometown, or recent trip) to look completely legitimate.' },
-    { key: 'phishing', title: 'Phishing', re: /\bphishing\b/i, body: 'Fake emails, texts, or websites disguised as your bank, delivery company, or employer to trick you into typing your password, clicking a bad link, or sending money.' },
-    { key: 'safe-browsing', title: 'Safe Browsing', re: /\bSafe Browsing\b/i, body: 'A built-in browser shield that checks websites and downloads in real time and flashes a bright warning before you land on a known phishing or malware site.' },
-    { key: 'malicious-ads', title: 'Malicious Ads (Malvertising)', re: /\b(?:malicious ads?|malvertising)\b/i, body: 'Scammers buy real ads at the top of search results (like a fake “Chase login” or “PDF reader” download). A trusted ad blocker strips these out before you can click them.' },
-    { key: 'content-blocker', title: 'Content / Ad Blocker', re: /\b(?:content blocker|ad blocker)\b/i, body: 'A lightweight browser add-on (like uBlock Origin) that blocks ads, trackers, and fake popup scams -- removing one of the most common ways malware sneaks onto computers.' },
-    { key: 'https', title: 'HTTPS & Certificates', re: /\b(?:HTTPS|certificate warnings?)\b/i, body: 'HTTPS encrypts the connection between your browser and a website. A certificate warning means the site’s identity cannot be verified -- never click past it on public Wi-Fi or banking sites.' },
-    { key: 'oauth', title: 'OAuth (“Sign in with…”)', re: /\bOAuth\b/, body: 'The technology behind “Sign in with Google/Microsoft” buttons. It hands third-party apps a digital pass to access your profile, email, or files -- and old apps keep that pass until you revoke it.' },
-    { key: 'airdrop', title: 'AirDrop', re: /\bAirDrop\b/, body: 'Apple’s quick wireless file-sharing feature. Setting it to “Contacts Only” or Off stops strangers on trains, flights, or cafes from sending unsolicited files to your screen.' },
-    { key: 'pii', title: 'PII (Personally Identifiable Information)', re: /\bPII\b/, body: 'Details that identify you -- like your full birthdate, phone number, home address, or mother’s maiden name. Scammers scrape these from public profiles to impersonate you or pass bank security checks.' },
-    { key: 'credential-stuffing', title: 'Credential Stuffing', re: /\bcredential-stuffing\b/i, body: 'Automated bots that take leaked email-and-password pairs from one hacked site (like a retail shop) and rapidly try them on thousands of banks, airlines, and email providers.' },
-    { key: 'data-breach', title: 'Data Breach', re: /\b(?:data breach(?:es)?|breached)\b/i, body: 'When hackers break into a company’s servers and copy customer records -- often including email addresses, passwords, or phone numbers -- which then get sold or traded online.' },
-    { key: 'wpa3', title: 'WPA3', re: /\bWPA3(?:-Personal)?\b/i, body: 'The newest, strongest Wi-Fi encryption standard. It scrambles your home Wi-Fi traffic and makes it far harder for nearby attackers to guess your Wi-Fi password.' },
-    { key: 'iot', title: 'IoT (Smart-Home Devices)', re: /\bIoT\b/, body: '“Internet of Things” -- smart TVs, doorbells, cameras, plugs, and thermostats. Many rarely get security updates, so putting them on a separate Guest Wi-Fi keeps your laptops safe if one is hacked.' },
-    { key: 'dns', title: 'DNS (Domain Name System)', re: /\b(?:(?:malware-blocking|protective) )?DNS\b/i, body: 'The internet’s phonebook -- it translates website names (like chase.com) into server addresses. A protective DNS (like Quad9) automatically refuses to connect any device on your Wi-Fi to known scam or malware sites.' },
-    { key: 'firmware', title: 'Firmware', re: /\bfirmware\b/i, body: 'The built-in software inside your router or smart-home gadget. Turning on automatic firmware updates patches security holes without you having to remember.' },
-    { key: 'wps-upnp', title: 'WPS / UPnP', re: /\b(?:WPS|UPnP)\b/i, body: 'Older router convenience features (push-button Wi-Fi pairing and automatic port opening) that have a long history of security flaws. Turning them off keeps your home network tightly sealed.' },
-    { key: 'doh-dot', title: 'DoH / DoT (Encrypted DNS)', re: /\bDoH\/DoT\b/, body: 'DNS-over-HTTPS / DNS-over-TLS. Encrypts the list of websites your device looks up so coffee-shop Wi-Fi or your internet provider cannot eavesdrop on or tamper with it.' },
-    { key: 'isp', title: 'ISP Email', re: /\bISP\b/, body: 'Internet Service Provider (like Comcast, Spectrum, or AT&T). Many older ISP email accounts lack strong MFA or passkey support and are lost if you ever switch providers.' },
-    { key: 'recovery-codes', title: 'Backup Recovery Codes', re: /\b(?:backup )?recovery codes?\b/i, body: 'Single-use emergency passcodes given when you turn on MFA. Save them in your password manager or a locked safe so a lost phone never locks you out of your own account.' }
+    { key: 'sim-swap', title: 'SIM Swap', re: /\bSIM[- ]swap(?:ping|s)?\b/i, body: 'When a thief talks your phone company into moving your number to their phone. Your calls and login codes then go to them.' },
+    { key: 'number-lock', title: 'Number Lock / Port-Out Lock', re: /\b(?:Number Lock|Port[- ]Out(?: Protection| PIN)?|PAC lock)\b/i, body: 'A free setting that stops your number from being moved to another carrier until you turn it off.' },
+    { key: 'carrier-pin', title: 'Carrier Account PIN', re: /\bcarrier account PIN\b/i, body: 'A code your phone company asks for before it changes anything on your account. You choose it.' },
+    { key: 'mfa', title: 'MFA (Multi-Factor Authentication)', re: /\b(?:MFA|2FA|two-factor authentication|two-step verification)\b/i, body: 'Signing in with two things instead of one, like your password and a code from your phone. A stolen password alone won’t get anyone in.' },
+    { key: 'second-factor', title: 'Second Factor', re: /\bsecond factor\b/i, body: 'The extra step after your password. It might be a code, your fingerprint, or a small key you plug in.' },
+    { key: 'passkey', title: 'Passkey', re: /\bpasskeys?\b/i, body: 'A way to sign in with your face, fingerprint, or screen lock instead of a password. It only works on the real site, so a fake one can’t steal it.' },
+    { key: 'hardware-key', title: 'Hardware Security Key', re: /\b(?:hardware (?:security )?keys?|FIDO2)\b/i, body: 'A small key, such as a YubiKey, that you plug in or tap to sign in. Someone would need to have it in their hand to get into your account.' },
+    { key: 'auth-app', title: 'Authenticator App', re: /\b(?:authenticator apps?|TOTP)\b/i, body: 'An app on your phone that shows a new 6-digit code every 30 seconds. Google Authenticator is one.' },
+    { key: 'sms', title: 'SMS (Text Messages)', re: /\bSMS\b/, body: 'Text messages. Getting login codes by text is better than nothing, but a thief who takes over your phone number will get them too.' },
+    { key: 'forwarding', title: 'Forwarding Rules', re: /\b(?:auto-)?forwarding rules?\b/i, body: 'Settings that send copies of your email to another address. Someone who has been in your account can use one to keep reading your mail after you change the password.' },
+    { key: 'credit-freeze', title: 'Credit Freeze', re: /\b(?:credit|security) freezes?\b|\bfree freezes?\b/i, body: 'A free block on your credit report. Lenders can’t look at it, so it’s hard for anyone, including you, to open new credit until you lift it.' },
+    { key: 'credit-bureau', title: 'Credit Bureaus', re: /\b(?:three |credit )bureaus?\b/i, body: 'Equifax, Experian, and TransUnion, the companies that keep credit reports in the US. Lenders don’t all use the same one, so freeze all three.' },
+    { key: 'thaw', title: 'Temporary Thaw', re: /\bthaw\b/i, body: 'Lifting a freeze for a few days so a lender can check your credit. It goes back on by itself.' },
+    { key: 'synthetic-id', title: 'Synthetic Identity Fraud', re: /\bsynthetic identity fraud\b/i, body: 'Using a real Social Security number with a made-up name to open accounts. Children’s numbers get used because nobody is checking them.' },
+    { key: 'pw-manager', title: 'Password Manager', re: /\bpassword manager\b/i, body: 'An app that makes up a different password for every site and fills them in for you. You remember one password to open it.' },
+    { key: 'vault', title: 'Password Vault', re: /\bvault\b/i, body: 'The locked place where your password manager keeps everything you’ve saved.' },
+    { key: 'passphrase', title: 'Master Passphrase', re: /\bpassphrase\b/i, body: 'A password made of several random words, like copper-lantern-fjord-velvet. It’s long enough to be hard to guess and still possible to remember.' },
+    { key: 'os', title: 'OS (Operating System)', re: /\bOS\b/, body: 'Operating system: the main software on your device, such as iOS, Android, Windows, or macOS.' },
+    { key: 'patches', title: 'Security Patches', re: /\bsecurity patches?\b/i, body: 'Updates that fix security problems. Install them soon, because attackers learn about the problem at the same time you do.' },
+    { key: 'zero-day', title: 'Zero-Day Flaw', re: /\bzero-day\b/i, body: 'A security hole that attackers are using before there’s a fix for it.' },
+    { key: 'disk-encryption', title: 'Disk Encryption', re: /\b(?:full-)?disk encryption\b/i, body: 'Scrambles everything on your phone or computer so nobody can read it without your passcode, even if they take the drive out.' },
+    { key: 'e2ee', title: 'End-to-End Encryption', re: /\bend-to-end encryption\b/i, body: 'Your files are locked before they leave your device, and only you have the key. The company storing them can’t read them.' },
+    { key: 'encrypted', title: 'Encrypted', re: /\bencrypt(?:ed|ion)\b/i, body: 'Scrambled so that only someone with the password or key can read it.' },
+    { key: 'offline-drive', title: 'Offline Drive', re: /\boffline drive\b/i, body: 'A drive you unplug when you’re done with it. Ransomware can’t reach something that isn’t connected.' },
+    { key: 'ransomware', title: 'Ransomware', re: /\bransomware\b/i, body: 'Software that locks your files and demands money to unlock them. If you have a backup, you don’t need to pay.' },
+    { key: 'mobile-wallet', title: 'Mobile Wallet', re: /\bmobile wallets?\b/i, body: 'Apple Pay or Google Pay. The store gets a stand-in number instead of your real card number.' },
+    { key: 'tokenized', title: 'Tokenized Payments', re: /\btokenized\b/i, body: 'The store gets a stand-in number, so your real card number isn’t there to steal.' },
+    { key: 'urls', title: 'URL (Web Address)', re: /\bURLs?\b/, body: 'Web addresses, like chase.com.' },
+    { key: 'ach', title: 'ACH Transfer', re: /\bACH\b/, body: 'A transfer straight from one bank account to another, like direct deposit or an online bill payment.' },
+    { key: 'biometrics', title: 'Biometrics', re: /\bbiometrics?\b/i, body: 'Unlocking with your face or fingerprint.' },
+    { key: 'remote-wipe', title: 'Remote Wipe', re: /\bremote wipe\b/i, body: 'Erasing a lost phone or laptop from another device.' },
+    { key: 'filevault-bitlocker', title: 'FileVault / BitLocker', re: /\b(?:FileVault|BitLocker)\b/i, body: 'The encryption that comes with your computer. It’s called FileVault on a Mac and BitLocker on Windows.' },
+    { key: 'ai-voice', title: 'AI Voice Calls (Voice Cloning)', re: /\b(?:AI voice calls?|voice-cloning)\b/i, body: 'Software can copy someone’s voice from a short recording. Scammers use it to call as a relative in trouble. Ask for your safe word, or hang up and call them back.' },
+    { key: 'quishing', title: 'Quishing (QR Code Phishing)', re: /\bquishing\b/i, body: 'A scam that uses a QR code, such as a sticker placed over the real one on a parking meter.' },
+    { key: 'spear-phishing', title: 'Spear-Phishing', re: /\bspear-phishing\b/i, body: 'A scam message written just for you, using things like your boss’s name or a trip you posted about.' },
+    { key: 'phishing', title: 'Phishing', re: /\bphishing\b/i, body: 'A fake message or website that pretends to be a company you know, to get your password or your money.' },
+    { key: 'safe-browsing', title: 'Safe Browsing', re: /\bSafe Browsing\b/i, body: 'The part of your browser that warns you before you open a site known for scams or malware.' },
+    { key: 'malicious-ads', title: 'Malicious Ads (Malvertising)', re: /\b(?:malicious ads?|malvertising)\b/i, body: 'Ads bought by scammers. They can sit at the top of search results and look like your bank or a free download.' },
+    { key: 'content-blocker', title: 'Content / Ad Blocker', re: /\b(?:content blocker|ad blocker)\b/i, body: 'A free browser add-on that hides ads, including the fake ones. uBlock Origin is one.' },
+    { key: 'https', title: 'HTTPS & Certificates', re: /\b(?:HTTPS|certificate warnings?)\b/i, body: 'The secure version of a website’s connection. If your browser says there’s a problem with a site’s certificate, leave the site.' },
+    { key: 'oauth', title: 'OAuth (“Sign in with…”)', re: /\bOAuth\b/, body: 'What’s behind the “Sign in with Google” button. It can also give an app access to your email or files until you remove it.' },
+    { key: 'airdrop', title: 'AirDrop', re: /\bAirDrop\b/, body: 'Apple’s way of sending files between nearby devices. Set it to Contacts Only so strangers can’t send you things.' },
+    { key: 'pii', title: 'PII (Personally Identifiable Information)', re: /\bPII\b/, body: 'Personal details such as your birthday, address, or phone number.' },
+    { key: 'credential-stuffing', title: 'Credential Stuffing', re: /\bcredential-stuffing\b/i, body: 'Using software to try leaked passwords on lots of other sites. It only works if you used the same password twice.' },
+    { key: 'data-breach', title: 'Data Breach', re: /\b(?:data breach(?:es)?|breached)\b/i, body: 'When a company is hacked and its customers’ information is stolen. That can include your email address and password.' },
+    { key: 'wpa3', title: 'WPA3', re: /\bWPA3(?:-Personal)?\b/i, body: 'The newest kind of Wi-Fi security. If your router doesn’t offer it, WPA2 is still fine.' },
+    { key: 'iot', title: 'IoT (Smart-Home Devices)', re: /\bIoT\b/, body: 'Smart-home things that go online, like TVs, doorbells, cameras, and plugs. Many of them don’t get updates for long.' },
+    { key: 'dns', title: 'DNS (Domain Name System)', re: /\b(?:(?:malware-blocking|protective) )?DNS\b/i, body: 'How your devices look up web addresses. Some DNS services refuse to look up sites known for scams or malware.' },
+    { key: 'firmware', title: 'Firmware', re: /\bfirmware\b/i, body: 'The software inside your router or smart-home gadget. It needs updates too.' },
+    { key: 'wps-upnp', title: 'WPS / UPnP', re: /\b(?:WPS|UPnP)\b/i, body: 'Router shortcuts that make it easier to connect devices. They also make it easier to break in.' },
+    { key: 'doh-dot', title: 'DoH / DoT (Encrypted DNS)', re: /\bDoH\/DoT\b/, body: 'Two ways to keep the websites you look up private from whoever runs the Wi-Fi.' },
+    { key: 'isp', title: 'ISP Email', re: /\bISP\b/, body: 'Your internet provider, such as Comcast, Spectrum, or AT&T.' },
+    { key: 'recovery-codes', title: 'Backup Recovery Codes', re: /\b(?:backup )?recovery codes?\b/i, body: 'One-time codes that get you into an account if you lose your phone. Save them when the site shows them to you.' }
   ];
 
   var GLOSSARY_MAP = {};
@@ -319,19 +315,16 @@
 
   // Zero-network inline SVG icon paths (eliminates ~300 KB icon font download)
   var ICON_PATHS = {
-    bolt: ['M13 2L4 14h7l-1 8 10-12h-7l0-8z'],
     check: ['M5 13l4 4L19 7'],
     check_circle: ['M22 11.08V12a10 10 0 1 1-5.93-9.14', 'M22 4L12 14.01l-3-3'],
     chevron_right: ['M9 18l6-6-6-6'],
     close: ['M18 6L6 18', 'M6 6l12 12'],
     dark_mode: ['M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z'],
     light_mode: ['M12 17a5 5 0 1 0 0-10 5 5 0 0 0 0 10z', 'M12 1v2', 'M12 21v2', 'M4.22 4.22l1.42 1.42', 'M18.36 18.36l1.42 1.42', 'M1 12h2', 'M21 12h2', 'M4.22 19.78l1.42-1.42', 'M18.36 5.64l1.42-1.42'],
-    menu_book: ['M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z', 'M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z'],
     open_in_new: ['M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6', 'M15 3h6v6', 'M10 14L21 3'],
     shield: ['M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z'],
     tips_and_updates: ['M9 18h6', 'M10 22h4', 'M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z'],
     undo: ['M3 7v6h6', 'M21 17a9 9 0 0 0-15-6.7L3 13'],
-    verified_user: ['M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z', 'M9 12l2 2 4-4'],
     zoom_in: ['M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16z', 'M21 21l-4.35-4.35', 'M11 8v6', 'M8 11h6']
   };
 
@@ -653,16 +646,8 @@
     detailsBtn.className = 'details-toggle';
     detailsBtn.id = 'toggle-' + item.id;
     detailsBtn.setAttribute('aria-haspopup', 'dialog');
-    detailsBtn.appendChild(makeIcon(hasGuide ? 'menu_book' : 'chevron_right'));
-    var dtLabel = document.createElement('span');
-    dtLabel.textContent = 'How To';
-    detailsBtn.appendChild(dtLabel);
-    if (hasGuide) {
-      var gPill = document.createElement('span');
-      gPill.className = 'guide-pill';
-      gPill.textContent = 'Step-by-step guide';
-      detailsBtn.appendChild(gPill);
-    }
+    detailsBtn.textContent = 'Show me how';
+    detailsBtn.setAttribute('aria-label', 'Show me how: ' + item.title);
     howtoBar.appendChild(detailsBtn);
     if (!hasSteps && !hasLinks && !hasGuide) howtoBar.style.display = 'none';
     body.appendChild(howtoBar);
@@ -745,12 +730,9 @@
       header.className = 'section-header';
       var titleWrap = document.createElement('div');
       titleWrap.className = 'section-title-wrap';
-      var dot = document.createElement('span');
-      dot.className = 'priority-dot ' + group.dotClass;
       var h2 = document.createElement('h2');
       h2.className = 'section-heading';
       h2.textContent = group.name;
-      titleWrap.appendChild(dot);
       titleWrap.appendChild(h2);
 
       var desc = document.createElement('p');
@@ -834,9 +816,10 @@
   // Progress, Reversed Concentric Rings & Milestone Filter Cards
   // =========================================================================
   function updateMetrics() {
-    var totalPoints = 0, earnedPoints = 0, totalDone = 0;
+    var totalPoints = 0, earnedPoints = 0, totalDone = 0, total = ITEMS.length;
     var groupTotals = { 1: 0, 2: 0, 3: 0 }, groupDone = { 1: 0, 2: 0, 3: 0 };
     var groupTotalPts = { 1: 0, 2: 0, 3: 0 }, groupEarnedPts = { 1: 0, 2: 0, 3: 0 };
+    var nextItem = null;
 
     ITEMS.forEach(function (item) {
       var pts = getItemPoints(item);
@@ -848,119 +831,56 @@
         totalDone += 1;
         groupDone[item.priority] += 1;
         groupEarnedPts[item.priority] += pts;
+      } else if (!nextItem) {
+        nextItem = item;
       }
     });
 
-    var pct = totalPoints > 0 ? Math.round((earnedPoints / totalPoints) * 100) : 0;
-    var pctEl = document.getElementById('impact-pct');
-    pctEl.textContent = pct + '%';
-    pctEl.classList.toggle('complete', pct === 100);
+    var allDone = total > 0 && totalDone === total;
+    var summary = totalDone + ' of ' + total + ' done';
+    var countEl = document.getElementById('done-count');
+    countEl.textContent = String(totalDone);
+    countEl.classList.toggle('complete', allDone);
+    document.getElementById('done-total').textContent = 'of ' + total + ' done';
+    document.getElementById('rings').setAttribute('aria-label', summary);
+    document.getElementById('sticky-count').textContent = summary;
+    document.getElementById('hero-card').classList.toggle('stage-strong', allDone);
 
-    var stageLabel = 'Not Started', stageTone = 'tone-none';
-    var critCount = groupTotals[1] || 0;
-    var stageCopy = 'Start with the ' + critCount + ' Critical steps. They block most real-world account takeovers.';
-    if (pct === 100) {
-      stageLabel = 'Complete'; stageTone = 'tone-high';
-      stageCopy = 'All ' + ITEMS.length + ' steps done. Revisit once or twice a year as your accounts or devices change.';
-    } else if (pct >= 75) {
-      stageLabel = 'Nearly Done'; stageTone = 'tone-high';
-      stageCopy = 'Core and high-priority defenses are in place. Just a few outer-ring items left.';
-    } else if (pct >= 45) {
-      stageLabel = 'Solid Base'; stageTone = 'tone-mid';
-      stageCopy = 'Key protections are live. Work through the remaining High and Advanced steps.';
-    } else if (pct >= 15) {
-      stageLabel = 'In Progress'; stageTone = 'tone-mid';
-      stageCopy = (groupTotals[1] > 0 && groupDone[1] >= groupTotals[1])
-        ? 'All Critical steps are done. Move on to the High ring next.'
-        : 'Good progress. Finish the remaining Critical items first.';
-    } else if (pct > 0) {
-      stageLabel = 'Started'; stageTone = 'tone-start';
-      stageCopy = 'Good start. Finish the Critical ring first for the biggest drop in risk.';
+    function left(id, label) {
+      var n = groupTotals[id] - groupDone[id];
+      return n + ' ' + label + (n === 1 ? ' step' : ' steps') + ' left.';
     }
+    var copy;
+    if (allDone) copy = 'All ' + total + ' steps done. Check back once or twice a year.';
+    else if (totalDone === 0 && groupTotals[1]) copy = 'Start with the ' + groupTotals[1] + ' Critical steps. They matter most.';
+    else if (groupDone[1] < groupTotals[1]) copy = left(1, 'Critical') + ' Finish those first.';
+    else if (groupDone[2] < groupTotals[2]) copy = 'Critical steps are done. ' + left(2, 'High');
+    else copy = left(3, 'Advanced');
+    document.getElementById('posture-copy').textContent = copy;
 
-    var pillEl = document.getElementById('posture-pill');
-    pillEl.textContent = stageLabel;
-    pillEl.className = 'posture-pill ' + stageTone;
-    document.getElementById('posture-copy').textContent = stageCopy;
-    document.getElementById('hero-card').classList.toggle('stage-strong', pct >= 75);
-    document.getElementById('completed-summary').textContent =
-      totalDone + ' of ' + ITEMS.length + ' done · ' + earnedPoints + '/' + totalPoints + ' pts';
+    var hint = document.getElementById('next-step-hint');
+    hint.classList.toggle('is-hidden', !nextItem || totalDone === 0);
+    hint.textContent = nextItem ? 'Next: #' + nextItem.rank + ' ' + nextItem.title : '';
 
-    var stickyPct = document.getElementById('sticky-pct');
-    stickyPct.textContent = pct + '%';
-    stickyPct.className = 'sticky-pct ' + stageTone;
-    var stickyPill = document.getElementById('sticky-pill');
-    stickyPill.textContent = stageLabel;
-    stickyPill.className = 'posture-pill sticky-pill ' + stageTone;
-    document.getElementById('sticky-count').textContent = totalDone + '/' + ITEMS.length;
-
-    var nextItem = null;
-    for (var ni = 0; ni < ITEMS.length; ni++) {
-      if (!state.checked[ITEMS[ni].id]) { nextItem = ITEMS[ni]; break; }
-    }
-    var hintRow = document.getElementById('next-step-hint');
-    var hintIcon = document.getElementById('next-step-icon');
-    var hintText = document.getElementById('next-step-text');
-    var hintLift = document.getElementById('next-step-lift');
-    if (nextItem) {
-      hintRow.classList.remove('all-done');
-      hintRow.classList.toggle('is-zero', totalDone === 0);
-      replaceIcon(hintIcon, 'bolt');
-      hintText.textContent = 'Next up: #' + nextItem.rank + ' ' + nextItem.title;
-      hintLift.textContent = '(+' + (totalPoints > 0 ? ((getItemPoints(nextItem) / totalPoints) * 100).toFixed(1) : '0.0') + '%)';
-    } else {
-      hintRow.classList.remove('is-zero');
-      hintRow.classList.add('all-done');
-      replaceIcon(hintIcon, 'verified_user');
-      hintText.textContent = 'All ' + ITEMS.length + ' steps complete.';
-      hintLift.textContent = '';
-    }
-
-    var track = document.getElementById('overall-progressbar');
-    track.setAttribute('aria-valuenow', String(pct));
-
+    // Points only decide how much of its ring each step fills.
     var gridCols = [];
     PRIORITIES.forEach(function (group) {
       var id = group.id;
-      var seg = document.getElementById('seg-p' + id);
-      var bar = document.getElementById('bar-p' + id);
-      var sSeg = document.getElementById('sticky-seg-p' + id);
-      var sBar = document.getElementById('sticky-bar-p' + id);
-      var ringEl = document.getElementById('ring-p' + id);
-      var gPts = groupTotalPts[id], ePts = groupEarnedPts[id];
-      var ratio = gPts > 0 ? (ePts / gPts) : 0;
-      var wStr = (ratio * 100).toFixed(2) + '%';
-      var sharePct = totalPoints > 0 ? Math.round((gPts / totalPoints) * 100) : 0;
-
+      var ratio = groupTotalPts[id] > 0 ? groupEarnedPts[id] / groupTotalPts[id] : 0;
       var circ = 2 * Math.PI * group.ringRadius;
-      if (ringEl) {
-        ringEl.style.strokeDasharray = circ.toFixed(2);
-        ringEl.style.strokeDashoffset = (circ * (1 - ratio)).toFixed(2);
-      }
-
-      document.getElementById('step-p' + id).textContent = group.ringLabel + ' · ' + sharePct + '% of score';
+      var ringEl = document.getElementById('ring-p' + id);
+      ringEl.style.strokeDasharray = circ.toFixed(2);
+      ringEl.style.strokeDashoffset = (circ * (1 - ratio)).toFixed(2);
       document.getElementById('chip-count-p' + id).textContent = groupDone[id] + '/' + groupTotals[id];
-      document.getElementById('mfill-p' + id).style.width = wStr;
-
-      if (gPts > 0) {
-        seg.style.display = ''; sSeg.style.display = '';
-        gridCols.push(gPts + 'fr');
-        bar.style.width = wStr; sBar.style.width = wStr;
-        var tip = group.name + ' (' + ePts + '/' + gPts + ' pts · ' + sharePct + '% of total)';
-        seg.title = tip; sSeg.title = tip;
-      } else {
-        seg.style.display = 'none'; sSeg.style.display = 'none';
-        bar.style.width = '0%'; sBar.style.width = '0%';
-      }
+      document.getElementById('sticky-seg-p' + id).style.display = groupTotals[id] ? '' : 'none';
+      document.getElementById('sticky-bar-p' + id).style.width = (ratio * 100).toFixed(2) + '%';
+      if (groupTotals[id]) gridCols.push(groupTotals[id] + 'fr');
     });
-
-    var colsVal = gridCols.length ? gridCols.join(' ') : '1fr';
-    track.style.gridTemplateColumns = colsVal;
-    document.getElementById('sticky-progressbar').style.gridTemplateColumns = colsVal;
+    document.getElementById('sticky-progressbar').style.gridTemplateColumns = gridCols.join(' ') || '1fr';
 
     document.dispatchEvent(new CustomEvent('pcc:metricsUpdated', {
       detail: {
-        totalPoints: totalPoints, earnedPoints: earnedPoints, pct: pct,
+        totalPoints: totalPoints, earnedPoints: earnedPoints,
         groupTotals: groupTotals, groupDone: groupDone,
         groupTotalPts: groupTotalPts, groupEarnedPts: groupEarnedPts
       }
@@ -980,7 +900,7 @@
     } else {
       var match = PRIORITIES.find(function (g) { return String(g.id) === activePriority; });
       document.getElementById('filter-hint-text').textContent =
-        'Filtered to ' + (match ? match.name + ' (' + match.ringLabel + ')' : '');
+        'Showing ' + (match ? match.name : '') + ' only';
       hint.classList.add('visible');
     }
   }
@@ -1017,16 +937,17 @@
 
   function syncDrawerFooter(item) {
     var isDone = Boolean(state.checked[item.id]);
-    var totalPts = 0;
-    ITEMS.forEach(function (it) { totalPts += getItemPoints(it); });
-    var lift = totalPts > 0 ? ((getItemPoints(item) / totalPts) * 100).toFixed(1) : '0.0';
-    document.getElementById('drawer-impact').textContent =
-      isDone ? 'Completed · +' + lift + '% earned' : '+' + lift + '% to your Impact Score';
-
     var btn = document.getElementById('btn-drawer-complete');
     btn.classList.toggle('is-done', isDone);
     replaceIcon(document.getElementById('drawer-complete-ico'), isDone ? 'undo' : 'check');
     document.getElementById('drawer-complete-lbl').textContent = isDone ? 'Mark Incomplete' : 'Mark Complete';
+  }
+
+  // Files named real-*.webp are captures of the live page; everything else is drawn.
+  function shotLabel(src) {
+    return src.indexOf('/real-') !== -1
+      ? 'Screenshot taken December 2026.'
+      : 'Illustration. Your screen may look different.';
   }
 
   function buildGuideSectionCard(sec, seen) {
@@ -1106,16 +1027,17 @@
       shotBtn.appendChild(zoomChip);
 
       shotBtn.addEventListener('click', function () {
-        openLightbox(sec.screenshot, sec.screenshotAlt || sec.title, sec.caption || sec.title);
+        openLightbox(sec.screenshot, sec.screenshotAlt || sec.title, shotLabel(sec.screenshot) + ' ' + (sec.caption || sec.title));
       });
       fig.appendChild(shotBtn);
 
-      if (sec.caption) {
-        var cap = document.createElement('figcaption');
-        cap.className = 'guide-shot-cap';
-        cap.textContent = sec.caption;
-        fig.appendChild(cap);
-      }
+      var cap = document.createElement('figcaption');
+      cap.className = 'guide-shot-cap';
+      var kind = document.createElement('strong');
+      kind.textContent = shotLabel(sec.screenshot);
+      cap.appendChild(kind);
+      if (sec.caption) cap.appendChild(document.createTextNode(' ' + sec.caption));
+      fig.appendChild(cap);
       card.appendChild(fig);
     }
 
@@ -1159,9 +1081,6 @@
         why.className = 'drawer-why';
         why.appendChild(makeIcon('shield'));
         var wTxt = document.createElement('div');
-        var wLead = document.createElement('strong');
-        wLead.textContent = 'Why this matters: ';
-        wTxt.appendChild(wLead);
         appendRichText(wTxt, guide.why, drawerSeen);
         why.appendChild(wTxt);
         body.appendChild(why);
@@ -1211,7 +1130,7 @@
         tip.appendChild(makeIcon('tips_and_updates'));
         var tTxt = document.createElement('div');
         var tLead = document.createElement('strong');
-        tLead.textContent = 'Pro tip: ';
+        tLead.textContent = 'Tip: ';
         tTxt.appendChild(tLead);
         appendRichText(tTxt, guide.tip, drawerSeen);
         tip.appendChild(tTxt);
@@ -1267,9 +1186,6 @@
     var group = PRIORITIES.find(function (g) { return g.id === item.priority; }) || PRIORITIES[0];
     var eyebrow = document.getElementById('drawer-eyebrow');
     eyebrow.textContent = '';
-    var dot = document.createElement('span');
-    dot.className = 'priority-dot ' + group.dotClass;
-    eyebrow.appendChild(dot);
     eyebrow.appendChild(document.createTextNode('#' + item.rank + ' · ' + group.name + (item.time ? ' · ' + item.time : '')));
 
     document.getElementById('drawer-title').textContent = item.title;
@@ -1382,16 +1298,17 @@
 
     var heroEl = document.getElementById('hero-card');
     var stickyBar = document.getElementById('sticky-score-bar');
+    var titleEl = document.getElementById('site-title');
+    // Copied from the heading so each site shows its own name.
+    document.getElementById('sticky-title').textContent = titleEl.textContent;
     function syncStickyBar() {
-      if (!heroEl || !stickyBar) return;
-      var show = heroEl.getBoundingClientRect().bottom < 16;
+      var show = titleEl.getBoundingClientRect().bottom < 8;
       stickyBar.classList.toggle('visible', show);
+      stickyBar.classList.toggle('has-progress', heroEl.getBoundingClientRect().bottom < 48);
       stickyBar.setAttribute('aria-hidden', String(!show));
     }
-    if ('IntersectionObserver' in window && heroEl) {
-      new IntersectionObserver(syncStickyBar, { threshold: [0, 0.05] }).observe(heroEl);
-    }
     window.addEventListener('scroll', syncStickyBar, { passive: true });
+    window.addEventListener('resize', syncStickyBar, { passive: true });
     syncStickyBar();
 
     window.addEventListener('storage', function (ev) {
