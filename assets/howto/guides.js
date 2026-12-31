@@ -249,7 +249,7 @@ window.__PCC_GUIDES__ = Object.assign(window.__PCC_GUIDES__ || {}, {
               }
             ],
             "screenshot": "assets/howto/sim-tmobile.webp",
-            "screenshotAlt": "Illustration: T-Mobile Magenta web portal showing Privacy & notifications › SIM protection master toggle for all lines and Save changes button",
+            "screenshotAlt": "Illustration: T-Mobile SIM protection page with the switch for all lines, Save changes, and a note about Port Out Protection",
             "caption": "t-mobile.com/my-account/settings/security/fraud-block/sim-swap",
             "steps": [
               {
@@ -325,7 +325,7 @@ window.__PCC_GUIDES__ = Object.assign(window.__PCC_GUIDES__ || {}, {
             "linkLabel": "Open Google 2-Step Verification",
             "url": "https://myaccount.google.com/signinoptions/twosv",
             "screenshot": "assets/howto/mfa-google-2sv.webp",
-            "screenshotAlt": "Illustration: Google 2-Step Verification showing Authenticator app setup, Backup codes download, and SMS deprecation",
+            "screenshotAlt": "Illustration: Google 2-Step Verification page with Set up authenticator, Get backup codes, and the text message option marked",
             "caption": "myaccount.google.com/signinoptions/twosv",
             "steps": [
               {
@@ -354,7 +354,7 @@ window.__PCC_GUIDES__ = Object.assign(window.__PCC_GUIDES__ || {}, {
             "linkLabel": "Open Google Passkeys",
             "url": "https://myaccount.google.com/signinoptions/passkeys",
             "screenshot": "assets/howto/mfa-google-passkeys.webp",
-            "screenshotAlt": "Illustration: Google Passkeys page showing Create a passkey button and Hardware Security Key option",
+            "screenshotAlt": "Illustration: Google passkeys page with Create a passkey, a physical security key, and Skip password when possible marked",
             "caption": "myaccount.google.com/signinoptions/passkeys",
             "steps": [
               {
@@ -434,7 +434,7 @@ window.__PCC_GUIDES__ = Object.assign(window.__PCC_GUIDES__ || {}, {
             "linkLabel": "Open Microsoft Advanced Security",
             "url": "https://account.live.com/proofs/manage/additional",
             "screenshot": "assets/howto/mfa-microsoft.webp",
-            "screenshotAlt": "Illustration: Microsoft Advanced security options highlighting Two-step verification ON, Add method, and Recovery code",
+            "screenshotAlt": "Illustration: Microsoft security options with Two-step verification on, Add a new way to sign in, and the recovery code marked",
             "caption": "account.microsoft.com/security → Advanced security options",
             "steps": [
               {
@@ -522,7 +522,7 @@ window.__PCC_GUIDES__ = Object.assign(window.__PCC_GUIDES__ || {}, {
               }
             ],
             "screenshot": "assets/howto/credit-equifax.webp",
-            "screenshotAlt": "Illustration: myEquifax Security Freeze dashboard showing Place a Freeze button and FROZEN status",
+            "screenshotAlt": "Illustration: myEquifax freeze page with the Place a Freeze button and the status showing Frozen",
             "caption": "equifax.com",
             "steps": [
               {
@@ -557,7 +557,7 @@ window.__PCC_GUIDES__ = Object.assign(window.__PCC_GUIDES__ || {}, {
               }
             ],
             "screenshot": "assets/howto/credit-experian.webp",
-            "screenshotAlt": "Illustration: Experian Security Freeze Center distinguishing Free Security Freeze toggle from paid CreditLock upsell",
+            "screenshotAlt": "Illustration: Experian page with the free Security Freeze switched on and the paid CreditLock offer marked No thanks",
             "caption": "usa.experian.com/mfe/regulatory/security-freeze",
             "steps": [
               {
@@ -633,7 +633,7 @@ window.__PCC_GUIDES__ = Object.assign(window.__PCC_GUIDES__ || {}, {
               }
             ],
             "screenshot": "assets/howto/credit-annualreport.webp",
-            "screenshotAlt": "Illustration: AnnualCreditReport.com showing Request your free credit reports button, audit checklist, and minor child guidance",
+            "screenshotAlt": "Illustration: AnnualCreditReport.com with the button to request your reports, what to look for in each one, and the link for children",
             "caption": "annualcreditreport.com/requestReport/landingPage.action",
             "steps": [
               {
@@ -719,7 +719,7 @@ window.__PCC_GUIDES__ = Object.assign(window.__PCC_GUIDES__ || {}, {
               }
             ],
             "screenshot": "assets/howto/pw-bitwarden.webp",
-            "screenshotAlt": "Illustration: Bitwarden vault showing 4-word master passphrase, 20-character random generator, and security question notes",
+            "screenshotAlt": "Illustration: Bitwarden with a master password made of four words, the password generator, and a note holding made-up security answers",
             "caption": "bitwarden.com",
             "steps": [
               {
@@ -760,7 +760,7 @@ window.__PCC_GUIDES__ = Object.assign(window.__PCC_GUIDES__ || {}, {
               }
             ],
             "screenshot": "assets/howto/pw-1password.webp",
-            "screenshotAlt": "Illustration: 1Password setup showing browser/mobile autofill, Emergency Kit PDF, and priority migration list",
+            "screenshotAlt": "Illustration: 1Password with the apps installed, the Emergency Kit download, and a list of logins to move first",
             "caption": "1password.com",
             "steps": [
               {
@@ -842,7 +842,7 @@ window.__PCC_GUIDES__ = Object.assign(window.__PCC_GUIDES__ || {}, {
             "linkLabel": "Windows Update Guide",
             "url": "https://support.microsoft.com/en-us/windows/deployment/updates-lifecycle/install-windows-updates",
             "screenshot": "assets/howto/upd-windows.webp",
-            "screenshotAlt": "Illustration: Windows Update settings highlighting Check for updates, Get latest updates toggle ON, and Microsoft Defender Active",
+            "screenshotAlt": "Illustration: Windows Update with Check for updates, the setting to get updates early switched on, and real-time protection on",
             "caption": "Windows Settings → Windows Update",
             "steps": [
               {
@@ -953,7 +953,7 @@ window.__PCC_GUIDES__ = Object.assign(window.__PCC_GUIDES__ || {}, {
             "linkLabel": "iCloud Backup Guide",
             "url": "https://support.apple.com/en-us/108366",
             "screenshot": "assets/howto/bkp-icloud.webp",
-            "screenshotAlt": "Illustration: iPhone iCloud Backup settings showing Back Up This iPhone ON and Advanced Data Protection",
+            "screenshotAlt": "Illustration: iPhone iCloud Backup with Back Up This iPhone on, Back Up Now, and Advanced Data Protection marked",
             "caption": "iPhone Settings → [Your Name] → iCloud → iCloud Backup",
             "steps": [
               {
@@ -982,7 +982,7 @@ window.__PCC_GUIDES__ = Object.assign(window.__PCC_GUIDES__ || {}, {
             "linkLabel": "Time Machine Guide",
             "url": "https://support.apple.com/en-us/104984",
             "screenshot": "assets/howto/bkp-timemachine.webp",
-            "screenshotAlt": "Illustration: macOS Time Machine settings highlighting Add Backup Disk, Encrypt Backup toggle ON, and ransomware disconnect tip",
+            "screenshotAlt": "Illustration: Time Machine settings with Add Backup Disk, Encrypt Backup on, and a reminder to unplug the drive",
             "caption": "macOS System Settings → General → Time Machine",
             "steps": [
               {
@@ -1017,7 +1017,7 @@ window.__PCC_GUIDES__ = Object.assign(window.__PCC_GUIDES__ || {}, {
             "linkLabel": "Windows Backup Guide",
             "url": "https://support.microsoft.com/en-us/windows/back-up-and-restore-with-windows-backup-87a81f8a-78fa-456e-b521-ac0560e32338",
             "screenshot": "assets/howto/bkp-windows.webp",
-            "screenshotAlt": "Illustration: Windows Backup app showing Folders sync ON, Apps & Settings ON, and offline drive 3-2-1 tip",
+            "screenshotAlt": "Illustration: Windows Backup with folders and settings switched on, and a reminder to keep a copy on a USB drive",
             "caption": "Start Menu → Windows Backup",
             "steps": [
               {
@@ -1087,7 +1087,7 @@ window.__PCC_GUIDES__ = Object.assign(window.__PCC_GUIDES__ || {}, {
             "linkLabel": "Open Backblaze Personal",
             "url": "https://www.backblaze.com/cloud-backup/personal",
             "screenshot": "assets/howto/bkp-backblaze.webp",
-            "screenshotAlt": "Illustration: Backblaze Personal Backup showing Continuous Backup status and Private Encryption Key setting",
+            "screenshotAlt": "Illustration: Backblaze with the backup finished and the Private Encryption Key setting marked",
             "caption": "backblaze.com/cloud-backup/personal",
             "steps": [
               {
@@ -1134,7 +1134,7 @@ window.__PCC_GUIDES__ = Object.assign(window.__PCC_GUIDES__ || {}, {
               }
             ],
             "screenshot": "assets/howto/bank-chase.webp",
-            "screenshotAlt": "Illustration: Chase Fraud Alerts settings highlighting $1.00 transaction threshold, Wire/Zelle alerts, and New device sign-in alerts",
+            "screenshotAlt": "Illustration: Chase alert settings with a $1 transaction alert, transfer and purchase alerts, and security alerts switched on",
             "caption": "Chase app / web → Profile & Settings → Alerts",
             "steps": [
               {
@@ -1169,7 +1169,7 @@ window.__PCC_GUIDES__ = Object.assign(window.__PCC_GUIDES__ || {}, {
             "linkLabel": "Open Amex Account Alerts",
             "url": "https://global.americanexpress.com/account-management/alerts",
             "screenshot": "assets/howto/bank-amex.webp",
-            "screenshotAlt": "Illustration: Amex Account Alerts highlighting Instant Purchase Notifications, direct browser bookmarks, and credit/wallet pay",
+            "screenshotAlt": "Illustration: Amex account alerts switched on, bank bookmarks in the browser, and a reminder to use PayPal, Google Pay, or Apple Pay at checkout",
             "caption": "Amex → Account Services → Alerts & Communications (repeat for every bank/card)",
             "steps": [
               {
@@ -1220,7 +1220,7 @@ window.__PCC_GUIDES__ = Object.assign(window.__PCC_GUIDES__ || {}, {
               }
             ],
             "screenshot": "assets/howto/dev-apple-filevault.webp",
-            "screenshotAlt": "Illustration: macOS Privacy & Security showing FileVault Turned On, Recovery Key saved, and Find My Mac ON",
+            "screenshotAlt": "Illustration: Mac settings with FileVault turned on, the recovery key, and Find My Mac on",
             "caption": "macOS System Settings → Privacy & Security → FileVault",
             "steps": [
               {
@@ -1249,7 +1249,7 @@ window.__PCC_GUIDES__ = Object.assign(window.__PCC_GUIDES__ || {}, {
             "linkLabel": "iPhone Passcode Guide",
             "url": "https://support.apple.com/en-us/119586",
             "screenshot": "assets/howto/dev-iphone-lock.webp",
-            "screenshotAlt": "Illustration: iPhone Face ID & Passcode showing 6-digit/alphanumeric code, Stolen Device Protection ON, and 2-minute Auto-Lock",
+            "screenshotAlt": "Illustration: iPhone passcode settings with a 6-digit passcode, Stolen Device Protection on, and Auto-Lock at 2 minutes",
             "caption": "iPhone Settings → Face ID & Passcode + Display & Brightness",
             "steps": [
               {
@@ -1298,7 +1298,7 @@ window.__PCC_GUIDES__ = Object.assign(window.__PCC_GUIDES__ || {}, {
               }
             ],
             "screenshot": "assets/howto/dev-windows-bitlocker.webp",
-            "screenshotAlt": "Illustration: Windows Device Encryption showing BitLocker ON, 48-digit Recovery Key backup, and Windows Hello",
+            "screenshotAlt": "Illustration: Windows device encryption switched on, with the recovery key and sign-in options marked",
             "caption": "Windows Settings → Privacy & security → Device encryption",
             "steps": [
               {
@@ -1488,7 +1488,7 @@ window.__PCC_GUIDES__ = Object.assign(window.__PCC_GUIDES__ || {}, {
             "linkLabel": "Chrome Safe Browsing Guide",
             "url": "https://support.google.com/chrome/answer/9890866",
             "screenshot": "assets/howto/brw-chrome-safebrowsing.webp",
-            "screenshotAlt": "Illustration: Chrome Security settings showing Enhanced protection selected and Always use secure connections ON",
+            "screenshotAlt": "Illustration: Chrome security settings with Enhanced protection selected and Always use secure connections on",
             "caption": "chrome://settings/security",
             "steps": [
               {
@@ -1663,7 +1663,7 @@ window.__PCC_GUIDES__ = Object.assign(window.__PCC_GUIDES__ || {}, {
               }
             ],
             "screenshot": "assets/howto/oauth-google.webp",
-            "screenshotAlt": "Illustration: Google Third-party apps screen showing Delete all connections button on dormant app",
+            "screenshotAlt": "Illustration: Google page listing connected apps, with Delete all connections marked on an old app",
             "caption": "myaccount.google.com/connections",
             "steps": [
               {
@@ -1686,7 +1686,7 @@ window.__PCC_GUIDES__ = Object.assign(window.__PCC_GUIDES__ || {}, {
             "linkLabel": "Open Microsoft App Access",
             "url": "https://account.live.com/consent/Manage",
             "screenshot": "assets/howto/oauth-microsoft.webp",
-            "screenshotAlt": "Illustration: Microsoft App Permissions screen highlighting Remove these permissions button",
+            "screenshotAlt": "Illustration: Microsoft page listing connected apps, with Remove these permissions marked",
             "caption": "account.live.com/consent/Manage",
             "steps": [
               {
@@ -1756,7 +1756,7 @@ window.__PCC_GUIDES__ = Object.assign(window.__PCC_GUIDES__ || {}, {
             "linkLabel": "Android Location Guide",
             "url": "https://support.google.com/android/answer/3467281",
             "screenshot": "assets/howto/priv-android.webp",
-            "screenshotAlt": "Illustration: Android Location & Permission Manager showing Allow only while using the app and Play Store only tip",
+            "screenshotAlt": "Illustration: Android location settings with Allow only while using app selected, plus Permission manager and Install unknown apps",
             "caption": "Settings → Location, and Permission manager",
             "steps": [
               {
@@ -1826,7 +1826,7 @@ window.__PCC_GUIDES__ = Object.assign(window.__PCC_GUIDES__ || {}, {
             "linkLabel": "Open Facebook Privacy Checkup",
             "url": "https://www.facebook.com/privacy/checkup/",
             "screenshot": "assets/howto/soc-facebook.webp",
-            "screenshotAlt": "Illustration: Facebook Privacy Checkup showing Friends/Only me settings, disabling search engine lookup, and removing old apps",
+            "screenshotAlt": "Illustration: Facebook Privacy Checkup with the sections for who sees your posts, how people find you, and connected apps marked",
             "caption": "facebook.com/privacy/checkup/",
             "steps": [
               {
@@ -1871,7 +1871,7 @@ window.__PCC_GUIDES__ = Object.assign(window.__PCC_GUIDES__ || {}, {
               }
             ],
             "screenshot": "assets/howto/soc-linkedin.webp",
-            "screenshotAlt": "Illustration: LinkedIn Privacy settings showing Email visibility Only me, hiding Connections list, and AI data opt-out",
+            "screenshotAlt": "Illustration: LinkedIn settings with your email address and connections hidden, and the AI training setting marked",
             "caption": "linkedin.com/mypreferences/d/settings/email-address-visibility",
             "steps": [
               {
@@ -1912,7 +1912,7 @@ window.__PCC_GUIDES__ = Object.assign(window.__PCC_GUIDES__ || {}, {
               }
             ],
             "screenshot": "assets/howto/soc-instagram.webp",
-            "screenshotAlt": "Illustration: Instagram Settings showing Private account ON, Manually approve tags ON, and app-based 2FA",
+            "screenshotAlt": "Illustration: Instagram settings with Private account and Manually approve tags on, and two-factor authentication using an app",
             "caption": "instagram.com/accounts/who_can_see_your_content/",
             "steps": [
               {
@@ -1994,7 +1994,7 @@ window.__PCC_GUIDES__ = Object.assign(window.__PCC_GUIDES__ || {}, {
             "linkLabel": "Open Google Password Checkup",
             "url": "https://passwords.google.com/checkup/start",
             "screenshot": "assets/howto/breach-google.webp",
-            "screenshotAlt": "Illustration: Google Password Checkup highlighting Compromised passwords Change password button and Reused passwords",
+            "screenshotAlt": "Illustration: Google Password Checkup listing compromised, reused, and weak passwords",
             "caption": "passwords.google.com/checkup/start",
             "steps": [
               {
@@ -2029,7 +2029,7 @@ window.__PCC_GUIDES__ = Object.assign(window.__PCC_GUIDES__ || {}, {
             "linkLabel": "Apple Passwords Guide",
             "url": "https://support.apple.com/guide/iphone/automatically-fill-in-strong-passwords-iphf9219d8c9/ios",
             "screenshot": "assets/howto/breach-apple.webp",
-            "screenshotAlt": "Illustration: Apple Passwords Security Recommendations showing data leak alert, Change Password button, and Detect Compromised Passwords ON",
+            "screenshotAlt": "Illustration: Apple Passwords app with a data leak warning, Change Password on Website, and Detect Compromised Passwords on",
             "caption": "Passwords app → Security",
             "steps": [
               {
@@ -2070,7 +2070,7 @@ window.__PCC_GUIDES__ = Object.assign(window.__PCC_GUIDES__ || {}, {
             "linkLabel": "Open CISA Home Network Security",
             "url": "https://www.cisa.gov/news-events/news/home-network-security",
             "screenshot": "assets/howto/wifi-router.webp",
-            "screenshotAlt": "Illustration: Home Router admin panel showing WPA3 + firmware auto-update, Guest/IoT isolation ON, and Remote Management/WPS/UPnP OFF",
+            "screenshotAlt": "Illustration: router settings with WPA3 and automatic updates on, a guest network on, and remote management, WPS, and UPnP off",
             "caption": "Your router’s app or web page",
             "steps": [
               {
@@ -2115,7 +2115,7 @@ window.__PCC_GUIDES__ = Object.assign(window.__PCC_GUIDES__ || {}, {
               }
             ],
             "screenshot": "assets/howto/wifi-dns-public.webp",
-            "screenshotAlt": "Illustration: Router WAN DNS settings showing Quad9 9.9.9.9 / 149.112.112.112 and Cloudflare Malware Block 1.1.1.2 / 1.0.0.2",
+            "screenshotAlt": "Illustration: router DNS settings with the Quad9 addresses 9.9.9.9 and 149.112.112.112, and the Cloudflare addresses 1.1.1.2 and 1.0.0.2",
             "caption": "Your router’s internet (WAN) settings",
             "steps": [
               {
@@ -2150,7 +2150,7 @@ window.__PCC_GUIDES__ = Object.assign(window.__PCC_GUIDES__ || {}, {
             "linkLabel": "Open NextDNS Dashboard",
             "url": "https://my.nextdns.io/",
             "screenshot": "assets/howto/wifi-nextdns.webp",
-            "screenshotAlt": "Illustration: NextDNS dashboard highlighting Security Threat Feeds ON, Privacy Blocklists, and iPhone/Android/Router setup profiles",
+            "screenshotAlt": "Illustration: NextDNS Security tab with three protections on, plus the blocklists and Setup tab marked",
             "caption": "my.nextdns.io",
             "steps": [
               {
