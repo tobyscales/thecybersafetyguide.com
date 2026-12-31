@@ -362,6 +362,35 @@ body {
 .section-cleared.visible { display: flex; }
 .section-cleared .ico { color: var(--emerald); }
 
+/* Bonus Step & Share Card */
+.bonus-step {
+  margin-top: 28px;
+  background: var(--surface-card);
+  border: 1px solid var(--surface-card-border);
+  border-radius: 12px;
+  padding: 18px 20px;
+  box-shadow: var(--surface-card-shadow);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.bonus-body { min-width: 0; flex: 1; }
+.bonus-heading {
+  font-family: var(--font-display); font-size: 16px; font-weight: 700;
+  letter-spacing: -0.015em; color: var(--ink-primary); margin: 0;
+}
+.bonus-copy { font-size: 13.5px; color: var(--ink-secondary); margin: 4px 0 0; line-height: 1.48; }
+.bonus-share-btn {
+  background: var(--accent); color: var(--accent-on); border-color: transparent;
+  min-height: 36px; padding: 0 14px; font-size: 13px; flex-shrink: 0;
+}
+.bonus-share-btn:hover { background: var(--accent); color: var(--accent-on); border-color: transparent; opacity: 0.92; }
+.bonus-share-btn.is-copied,
+.bonus-share-btn.is-copied:hover {
+  background: var(--emerald-soft); color: var(--emerald-ink); border-color: var(--emerald-border); opacity: 1;
+}
+
 /* Completed Drawer, Undo Toast & Footer */
 .completed-drawer { display: none; margin-top: 24px; }
 .completed-drawer.has-items { display: block; }
@@ -612,6 +641,7 @@ body {
   .drawer-ftr { padding: 10px 14px; }
   .drawer-title { font-size: 18px; }
   .guide-card { padding: 13px; }
+  .bonus-step { flex-direction: column; align-items: flex-start; gap: 12px; padding: 16px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

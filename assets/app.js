@@ -320,6 +320,7 @@
     chevron_right: ['M9 18l6-6-6-6'],
     close: ['M18 6L6 18', 'M6 6l12 12'],
     open_in_new: ['M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6', 'M15 3h6v6', 'M10 14L21 3'],
+    share: ['M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8', 'M16 6l-4-4-4 4', 'M12 2v13'],
     shield: ['M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z'],
     tips_and_updates: ['M9 18h6', 'M10 22h4', 'M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z'],
     undo: ['M3 7v6h6', 'M21 17a9 9 0 0 0-15-6.7L3 13'],
@@ -1267,6 +1268,7 @@
     replaceIcon(document.getElementById('drawer-close-ico'), 'close');
     replaceIcon(document.getElementById('completed-chk-ico'), 'check_circle', 'chk-ico');
     replaceIcon(document.getElementById('completed-chev-ico'), 'chevron_right', 'chev-ico');
+    replaceIcon(document.getElementById('share-btn-ico'), 'share');
 
     ['chip-p1', 'chip-p2', 'chip-p3'].forEach(function (id) {
       var cardBtn = document.getElementById(id);
@@ -1300,6 +1302,56 @@
       compBtn.setAttribute('aria-expanded', String(completedOpen));
       compList.classList.toggle('open', completedOpen);
     });
+
+    var shareBtn = document.getElementById('btn-share-checklist');
+    if (shareBtn) {
+      var shareResetTimer = null;
+      function markCopied() {
+        shareBtn.classList.add('is-copied');
+        replaceIcon(document.getElementById('share-btn-ico'), 'check');
+        document.getElementById('share-btn-label').textContent = 'Link copied';
+        if (shareResetTimer) clearTimeout(shareResetTimer);
+        shareResetTimer = setTimeout(function () {
+          shareBtn.classList.remove('is-copied');
+          replaceIcon(document.getElementById('share-btn-ico'), 'share');
+          document.getElementById('share-btn-label').textContent = 'Share';
+        }, 2500);
+      }
+      function copyUrl(url) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(url).then(markCopied, function () { fallbackCopy(url); });
+        } else {
+          fallbackCopy(url);
+        }
+      }
+      function fallbackCopy(url) {
+        var ta = document.createElement('textarea');
+        ta.value = url;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        var copied = false;
+        try { copied = document.execCommand('copy'); } catch (e) {}
+        document.body.removeChild(ta);
+        if (copied) markCopied();
+        else window.prompt('Copy this link to share:', url);
+      }
+      shareBtn.addEventListener('click', function () {
+        var title = (document.getElementById('site-title') || {}).textContent || document.title;
+        var canon = document.querySelector('link[rel="canonical"]');
+        var url = (canon && canon.href) || (window.location.origin + window.location.pathname);
+        var data = { title: title, text: '15 steps to lock down your accounts, devices, and home network.', url: url };
+        if (navigator.share) {
+          navigator.share(data).catch(function (err) {
+            if (!err || err.name !== 'AbortError') copyUrl(url);
+          });
+        } else {
+          copyUrl(url);
+        }
+      });
+    }
 
     document.getElementById('btn-undo-toast').addEventListener('click', function () {
       if (!lastCheckedId) return;

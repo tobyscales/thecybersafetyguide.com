@@ -1384,25 +1384,31 @@ window.__PCC_GUIDES__ = Object.assign(window.__PCC_GUIDES__ || {}, {
                 "badge": "1",
                 "tone": "red",
                 "lead": "",
-                "text": "Be suspicious of anything that says you have to act now, like a suspended account or an unpaid toll. Don’t use the link or phone number in the message. Look up the real one yourself."
+                "text": "Microsoft, Google, Amazon, and the IRS won’t call you out of the blue about an account problem or taxes. Treat any incoming call from a bank or government agency as unverified too, even if Caller ID looks right."
               },
               {
                 "badge": "2",
                 "tone": "amber",
                 "lead": "",
-                "text": "Before you open a QR code, check the web address your phone shows you."
+                "text": "If someone calls claiming to be an authority or your bank, note down their name, thank them, and hang up. Call the organization back using the number on the back of your card or on their official website. Type the address yourself rather than clicking a search ad."
               },
               {
                 "badge": "3",
+                "tone": "amber",
+                "lead": "",
+                "text": "Be suspicious of any text or email that says you have to act now, like a suspended account or an unpaid toll. Don’t use the link or phone number in the message, and check the web address before opening a QR code."
+              },
+              {
+                "badge": "4",
                 "tone": "green",
                 "lead": "",
                 "text": "Don’t reply to spam texts, even to say STOP. Mark scam emails as spam."
               },
               {
-                "badge": "4",
+                "badge": "5",
                 "tone": "blue",
                 "lead": "",
-                "text": "Pick a family safe word in person. If someone calls in a panic asking for money, ask for the word."
+                "text": "Pick a family safe word in person, and talk through these rules with your parents or older relatives. If someone calls in a panic asking for money, ask for the word."
               }
             ]
           }
@@ -1444,7 +1450,7 @@ window.__PCC_GUIDES__ = Object.assign(window.__PCC_GUIDES__ || {}, {
         ]
       }
     ],
-    "tip": "Your bank, your carrier, and the IRS won’t ask you to read back a login code or pay with gift cards. Anyone who does is a scammer."
+    "tip": "Your bank, your carrier, and the IRS won’t ask you to read back a login code, move money to a “safe” account, or pay with gift cards. Anyone who does is a scammer."
   },
   "browser-protection": {
     "why": "Scammers buy search ads that look like your bank or a free download. If you never see the ad, you can’t click it by mistake.",
