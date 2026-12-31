@@ -1188,7 +1188,7 @@ window.__PCC_GUIDES__ = Object.assign(window.__PCC_GUIDES__ || {}, {
                 "badge": "3",
                 "tone": "blue",
                 "lead": "",
-                "text": "Online, pay with a credit card, Apple Pay, or Google Pay instead of a debit card."
+                "text": "When you shop online, look for a PayPal, Google Pay, or Apple Pay button at checkout. Google Pay uses the cards saved in your Google Wallet. That way you aren’t saving your card at every store. Use a credit card instead of a debit card, and turn on two-step verification for the account that holds your cards."
               }
             ]
           }
