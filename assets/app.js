@@ -68,6 +68,7 @@
     { key: 'remote-wipe', title: 'Remote Wipe', re: /\bremote wipe\b/i, body: 'Erasing a lost phone or laptop from another device.' },
     { key: 'filevault-bitlocker', title: 'FileVault / BitLocker', re: /\b(?:FileVault|BitLocker)\b/i, body: 'The encryption that comes with your computer. It’s called FileVault on a Mac and BitLocker on Windows.' },
     { key: 'ai-voice', title: 'AI Voice Calls (Voice Cloning)', re: /\b(?:AI voice calls?|voice-cloning)\b/i, body: 'Software can copy someone’s voice from a short recording. Scammers use it to call as a relative in trouble. Ask for your safe word, or hang up and call them back.' },
+    { key: 'family-safe-word', title: 'Family Safe Word', re: /\bfamily safe word\b/i, body: 'A secret word or phrase your family picks in person and never posts online. If someone calls sounding like a relative in trouble and asks for money, ask for the word. If they don’t know it, hang up and call your relative directly.' },
     { key: 'quishing', title: 'Quishing (QR Code Phishing)', re: /\bquishing\b/i, body: 'A scam that uses a QR code, such as a sticker placed over the real one on a parking meter.' },
     { key: 'spear-phishing', title: 'Spear-Phishing', re: /\bspear-phishing\b/i, body: 'A scam message written just for you, using things like your boss’s name or a trip you posted about.' },
     { key: 'phishing', title: 'Phishing', re: /\bphishing\b/i, body: 'A fake message or website that pretends to be a company you know, to get your password or your money.' },
